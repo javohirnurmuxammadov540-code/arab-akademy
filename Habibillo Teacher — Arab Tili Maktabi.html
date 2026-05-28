@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="uz"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habibillo Teacher — Arab Tili Maktabi</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Habibillo Teacher — Arab Tili Maktabi_files/css2" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. CORE STYLES & VARIABLES
+           ========================================================================== */
+        :root {
+            --bg-main: #0a1128; /* To'q ko'k asosiy fon */
+            --bg-card: #101f42; /* Kartalar uchun to'q ko'k */
+            --bg-input: #172a5a; /* Inputlar uchun fon */
+            --border-color: #1e3a7a; /* Borderlar uchun ko'k rang */
+            --text-main: #ffffff; /* Asosiy oq matn */
+            --text-muted: #8fa0cd; /* Och ko'k-kulrang matn */
+            --accent: #d4af37; /* Arab estetikasi uchun oltin neon rang */
+            --accent-hover: #f1c40f; /* Aksent tugma hover holati */
+            --primary: #1e40af; /* Ko'k rangli elementlar */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Chiroyli zamonaviy arab darsligi uslubidagi geometrik orqa fon naqshi */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><path d="M40 0l20 20-20 20-20-20zm0 40l20 20-20 20-20-20z" fill="%23d4af37" fill-opacity="0.015" fill-rule="evenodd"/></svg>');
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Arabic Calligraphy Watermark Effect */
+        .arabic-watermark {
+            font-family: 'Noto Naskh Arabic', serif;
+            position: absolute;
+            font-size: 14rem;
+            opacity: 0.02;
+            color: var(--accent);
+            pointer-events: none;
+            direction: rtl;
+            z-index: 0;
+        }
+
+        /* ==========================================================================
+           2. ANIMATION ENGINE (CSS HOOKS)
+           ========================================================================== */
+        .animate-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-top {
+            opacity: 0;
+            transform: translateY(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* Faollashgan holatdagi klass (JS orqali qo'shiladi) */
+        .visible {
+            opacity: 1 !important;
+            transform: translate(0) !important;
+        }
+
+        /* ==========================================================================
+           3. LANDING PAGE LAYOUT (MAIN SITE)
+           ========================================================================== */
+        #main-landing-site {
+            display: block;
+        }
+
+        /* Navigation Header */
+        header {
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 17, 40, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .header-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Tillar almashish tugmasining chiroyli boshqaruvi */
+        .lang-switcher-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .lang-switcher-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .lang-switcher-btn img {
+            border-radius: 2px;
+        }
+
+        .header-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .header-btn:hover {
+            background: var(--accent);
+            color: var(--bg-main);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 160px 5% 100px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 85vh;
+            justify-content: center;
+            background: radial-gradient(circle at top, #162a5a 0%, #0a1128 70%);
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-title {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 850px;
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-action-btns {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 450px;
+            justify-content: center;
+        }
+
+        .btn-cta {
+            background: var(--accent);
+            color: var(--bg-main);
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-cta:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            padding: 16px 35px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--text-muted);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 60px auto 0 auto;
+            padding: 30px;
+            background: rgba(16, 31, 66, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            line-height: 1.5;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            background: rgba(30, 58, 122, 0.4);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .feature-h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Course Info Block */
+        .course-info-section {
+            padding: 8px 5% 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-wrapper {
+            background: linear-gradient(135deg, #101f42 0%, #172a5a 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .info-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-content h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .info-content p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .info-list li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        .info-preview {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 17, 40, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .preview-teacher {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .preview-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            background: #070c1e;
+        }
+
+        /* ==========================================================================
+           4. INTERACTIVE QUIZ MODAL APPLICATION (FORM APPARATUS)
+           ========================================================================== */
+        #quiz-app-container {
+            display: none; /* Default yopiq bo'ladi */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(6, 11, 25, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .quiz-card {
+            width: 100%;
+            max-width: 550px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .close-quiz-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-quiz-btn:hover {
+            color: var(--text-main);
+        }
+
+        /* Form Components inside Quiz */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quiz-logo {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .quiz-card-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .quiz-card-desc {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Progress Bar inside Quiz */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-main);
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 22px;
+            line-height: 1.4;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: var(--bg-main);
+            border: 2px solid transparent;
+            color: #e2e8f0;
+            padding: 15px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option-btn:hover {
+            background: var(--bg-input);
+            color: #ffffff;
+        }
+
+        .option-btn.selected {
+            border-color: var(--accent);
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .option-check {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+        }
+
+        .option-btn.selected .option-check {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        /* Navigation controls inside Form */
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 14px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+        }
+
+        .btn-quiz-next {
+            background-color: var(--accent);
+            color: var(--bg-main);
+            border: none;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-quiz-next:disabled {
+            background-color: var(--bg-input);
+            color: #526799;
+            cursor: not-allowed;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            background: var(--bg-main);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent);
+            background: var(--bg-card);
+        }
+
+        .success-card {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .success-card h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        /* ==========================================================================
+           5. RESPONSIVE DISPLAYS (MOBILE ADAPTATION MACHINE)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 4%;
+            }
+            .nav-links {
+                display: none; /* Mobil qurilmalarda yuklamani kamaytirish uchun yashiriladi */
+            }
+            .hero-section {
+                padding: 120px 4% 60px 4%;
+            }
+            .hero-title {
+                font-size: 34px;
+            }
+            .hero-desc {
+                font-size: 15px;
+            }
+            .hero-action-btns {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .info-wrapper {
+                padding: 30px 20px;
+                gap: 30px;
+            }
+            .info-content h2 {
+                font-size: 26px;
+            }
+            .quiz-card {
+                padding: 25px 20px;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="arabic-watermark" style="top: 15%; left: 5%;">العربية</div>
+    <div class="arabic-watermark" style="top: 60%; right: 5%;">العلم</div>
+
+    <div id="main-landing-site">
+        
+        <header>
+            <div class="logo">🌙 Habibillo<span>Teacher</span></div>
+            <ul class="nav-links">
+                <li><a href="http://127.0.0.1:5500/index.html#features" data-i18n="navLink1">Afzalliklarimiz</a></li>
+                <li><a href="http://127.0.0.1:5500/index.html#course-details" data-i18n="navLink2">Kurs haqida</a></li>
+            </ul>
+            <div class="header-actions-group">
+                <button class="lang-switcher-btn" onclick="toggleLanguageSystem()">
+                    <img id="active-lang-flag" src="./Habibillo Teacher — Arab Tili Maktabi_files/uz.png" width="20" alt="Flag">
+                    <span id="active-lang-label">UZ</span>
+                </button>
+                <button class="header-btn" onclick="openQuizFlow()" data-i18n="navBtn">Kursga yozilish</button>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-badge animate-top visible" data-i18n="heroBadge">Yangi Qabul 2026 Ochiq</div>
+            <h1 class="hero-title animate-fade visible" data-i18n="heroTitle">Ustoz Habibillo rahbarligida <span>Arab Tilini</span> mukammal va tizimli o'rganing</h1>
+            <p class="hero-desc animate-fade visible" data-i18n="heroDesc">Arab tili grammatikasi, fonetika hamda erkin so'zlashuv darslari eng sodda va samarali uslubda o'rgatiladi. Hoziroq ro'yxatdan o'ting va darajangizni aniqlang.</p>
+            
+            <div class="hero-action-btns animate-fade visible">
+                <button class="btn-cta" onclick="openQuizFlow()" data-i18n="heroCta">Bepul darsga yozilish →</button>
+                <button class="btn-secondary" onclick="scrollToSection(&#39;features&#39;)" data-i18n="heroSecondary">Batafsil ma'lumot</button>
+            </div>
+
+            <div class="stats-container animate-fade visible">
+                <div class="stat-box">
+                    <div class="stat-num">5,000+</div>
+                    <div class="stat-label" data-i18n="stat1">Muvaffaqiyatli Talabalar</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">98%</div>
+                    <div class="stat-label" data-i18n="stat2">Natija Ko'rsatkich</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">12 yillik</div>
+                    <div class="stat-label" data-i18n="stat3">Pedagogik Tajriba</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <h2 class="section-title animate-left" data-i18n="featTitle">Nega aynan Habibillo Teacher?</h2>
+            <p class="section-desc animate-right" data-i18n="featDesc">Sizga eng yuqori sifatli va natijaga yo'naltirilgan ta'lim berish uchun barcha sharoitlar yaratilgan.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card animate-left">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="feature-h3" data-i18n="feat1Title">Professional Metodika</h3>
+                    <p class="feature-p" data-i18n="feat1Desc">Murakkab qoidalar eng sodda va tushunarli jadvallar orqali vizual tarzda tushuntiriladi.</p>
+                </div>
+                <div class="feature-card animate-fade">
+                    <div class="feature-icon">📚</div>
+                    <h3 class="feature-h3" data-i18n="feat2Title">Mualliflik Darsliklari</h3>
+                    <p class="feature-p" data-i18n="feat2Desc">Ko'p yillik tajribaga asoslangan maxsus dasturlar va kitoblar yordamida o'qitiladi.</p>
+                </div>
+                <div class="feature-card animate-right">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-h3" data-i18n="feat3Title">Jonli Muloqot Tizimi</h3>
+                    <p class="feature-p" data-i18n="feat3Desc">Darslar faqat nazariya emas, birinchi kundan boshlab amaliy nutqni rivojlantirishga qaratilgan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="course-details" class="course-info-section">
+            <div class="info-wrapper">
+                <div class="info-content animate-left">
+                    <h2 data-i18n="infoTitle">Kurs davomida siz nimalarga ega bo'lasiz?</h2>
+                    <p data-i18n="infoDesc">Bizning maqsadimiz talabalarga til qoidalarini shunchaki yodlatish emas, balki tilning ichki mantiqini chuqur anglatishdir.</p>
+                    <ul class="info-list">
+                        <li data-i18n="infoL1">Harflarning to'g'ri maxrajlari (Fonetika)</li>
+                        <li data-i18n="infoL2">Sarf va Nahv qoidalari (Grammatika)</li>
+                        <li data-i18n="infoL3">Qur'on qiroati va tushunish ko'nikmalari</li>
+                        <li data-i18n="infoL4">Kundalik va professional muloqot tizimi</li>
+                    </ul>
+                </div>
+                <div class="info-preview animate-right">
+                    <span class="preview-tag" data-i18n="previewTag">Bosh Mudarris</span>
+                    <h3 class="preview-teacher" data-i18n="previewTeacher">Habibillo Ustoz</h3>
+                    <p class="preview-sub" data-i18n="previewSub">Arab tili va islomiy ilmlar bo'yicha mutaxassis</p>
+                    <button class="btn-cta" style="width: 100%;" onclick="openQuizFlow()" data-i18n="previewCta">Joyingizni Band Qiling</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Habibillo Teacher. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <div id="quiz-app-container">
+        <div class="quiz-card">
+            <button class="close-quiz-btn" onclick="closeQuizFlow()">✕</button>
+
+            <div id="page-1" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="1">1 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 12.5%;"></div></div>
+                <div class="question-text"><span data-i18n="q1Title">Yoshingiz nechada?</span> 👶</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="selectOption(1, &#39;15 yoshgacha&#39;, this)"><span data-i18n="q1O1">15 yoshgacha</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(1, &#39;16 - 20 yosh&#39;, this)"><span data-i18n="q1O2">16 - 20 yosh</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(1, &#39;21 - 25 yosh&#39;, this)"><span data-i18n="q1O3">21 - 25 yosh</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(1, &#39;26 - 35 yosh&#39;, this)"><span data-i18n="q1O4">26 - 35 yosh</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(1, &#39;36 yosh va undan katta&#39;, this)"><span data-i18n="q1O5">36 yosh va undan katta</span> <span class="option-check"></span></button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="closeQuizFlow()" data-i18n="quizClose">Yopish</button>
+                    <button class="btn-quiz-next" id="next-btn-1" onclick="navigateTo(2)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-2" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="2">2 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 25%;"></div></div>
+                <div class="question-text"><span data-i18n="q2Title">Arab tili darajangiz qanday?</span> 📚</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="selectOption(2, &#39;Bilmayman — noldan boshlayman&#39;, this)"><span data-i18n="q2O1">Bilmayman — noldan boshlayman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(2, &#39;Boshlang\&#39;ich — harf bilaman&#39;, this)"><span data-i18n="q2O2">Boshlang'ich — harf bilaman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(2, &#39;O\&#39;rtacha — gaplasha olaman&#39;, this)"><span data-i18n="q2O3">O'rtacha — gaplasha olaman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(2, &#39;Yuqori — yaxshi bilaman&#39;, this)"><span data-i18n="q2O4">Yuqori — yaxshi bilaman</span> <span class="option-check"></span></button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(1)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="next-btn-2" onclick="navigateTo(3)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-3" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="3">3 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 37.5%;"></div></div>
+                <div class="question-text"><span data-i18n="q3Title">Arab tilini o'rganishni xohlaysizmi?</span> 🌙</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="selectOption(3, &#39;Ha, albatta xohlayman!&#39;, this)"><span data-i18n="q3O1">Ha, albatta xohlayman!</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(3, &#39;Ha, lekin vaqtim yo\&#39;q&#39;, this)"><span data-i18n="q3O2">Ha, lekin vaqtim yo'q</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(3, &#39;O\&#39;ylab ko\&#39;raman&#39;, this)"><span data-i18n="q3O3">O'ylab ko'raman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(3, &#39;Yo\&#39;q, o\&#39;rganmayman&#39;, this)"><span data-i18n="q3O4">Yo'q, o'rganmayman</span> <span class="option-check"></span></button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(2)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="next-btn-3" onclick="navigateTo(4)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-4" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="4">4 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 50%;"></div></div>
+                <div class="question-text"><span data-i18n="q4Title">Hozir qaysi til kursida o'qiyapsiz?</span> 🔥</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="selectOption(4, &#39;Hech qayerda o\&#39;qimayapman&#39;, this)"><span data-i18n="q4O1">Hech qayerda o'qimayapman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(4, &#39;Habibillo Teacherda o\&#39;qiyapman&#39;, this)"><span data-i18n="q4O2">Habibillo Teacherda o'qiyapman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(4, &#39;Boshqa kursda o\&#39;qiyapman&#39;, this)"><span data-i18n="q4O3">Boshqa kursda o'qiyapman</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(4, &#39;O\&#39;zim mustaqil o\&#39;rganyapman&#39;, this)"><span data-i18n="q4O4">O'zim mustaqil o'rganyapman</span> <span class="option-check"></span></button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(3)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="next-btn-4" onclick="navigateTo(5)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-5" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="5">5 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 62.5%;"></div></div>
+                <div class="question-text"><span data-i18n="q5Title">Oylik kurs to'lovi qancha bo'lsa, qulay bo'ladi?</span> 💰</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="selectOption(5, &#39;50 000 so\&#39;mgacha&#39;, this)"><span data-i18n="q5O1">50 000 so'mgacha</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(5, &#39;50 000 - 100 000 so\&#39;m&#39;, this)"><span data-i18n="q5O2">50 000 - 100 000 so'm</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(5, &#39;100 000 - 150 000 so\&#39;m&#39;, this)"><span data-i18n="q5O3">100 000 - 150 000 so'm</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(5, &#39;150 000 - 200 000 so\&#39;m&#39;, this)"><span data-i18n="q5O4">150 000 - 200 000 so'm</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(5, &#39;200 000 so\&#39;mdan ko\&#39;p — sifat muhim!&#39;, this)"><span data-i18n="q5O5">200 000 so'mdan ko'p — sifat muhim!</span> <span class="option-check"></span></button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(4)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="next-btn-5" onclick="navigateTo(6)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-6" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="6">6 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 75%;"></div></div>
+                <div class="question-text"><span data-i18n="q6Title">Qaysi ta'lim formati sizga qulay?</span> 💻</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="selectOption(6, &#39;Online (uydan)&#39;, this)"><span data-i18n="q6O1">Online (uydan)</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(6, &#39;Offline (akademiyaga boraman)&#39;, this)"><span data-i18n="q6O2">Offline (akademiyaga boraman)</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(6, &#39;Aralash (online + offline)&#39;, this)"><span data-i18n="q6O3">Aralash (online + offline)</span> <span class="option-check"></span></button>
+                    <button class="option-btn" onclick="selectOption(6, &#39;Farqi yo\&#39;q, muhimi sifatli ta\&#39;lim&#39;, this)"><span data-i18n="q6O4">Farqi yo'q, muhimi sifatli ta'lim</span> <span class="option-check"></span></button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(5)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="next-btn-6" onclick="navigateTo(7)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-7" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="7">7 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 87.5%;"></div></div>
+                <div class="question-text"><span data-i18n="q7Title">Ismingiz nima?</span> 👤</div>
+                <div class="input-wrapper">
+                    <input type="text" id="user-name" class="input-field" placeholder="Masalan: Abdulloh, Maryam..." oninput="checkNameInput()">
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(6)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="next-btn-7" onclick="navigateTo(8)" disabled=""><span data-i18n="quizNext">Keyingisi</span> →</button>
+                </div>
+            </div>
+
+            <div id="page-8" class="page">
+                <div class="progress-container"><span class="progress-text" data-step-text="8">8 / 8 Savol</span></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%;"></div></div>
+                <div class="question-text"><span data-i18n="q8Title">Telefon raqamingiz?</span> 📞</div>
+                <div class="input-wrapper">
+                    <input type="tel" id="user-phone" class="input-field" value="+998 " oninput="checkPhoneInput()">
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-back" onclick="navigateTo(7)"><span data-i18n="quizBack">← Orqaga</span></button>
+                    <button class="btn-quiz-next" id="btn-submit" onclick="sendDataToTelegram()"><span data-i18n="quizSubmit">So'rovnomani yakunlash</span></button>
+                </div>
+            </div>
+
+            <div id="page-9" class="page">
+                <div class="success-card">
+                    <div class="success-icon">🎉</div>
+                    <h2 data-i18n="successTitle">Rahmat!</h2>
+                    <p data-i18n="successDesc">Ma'lumotlaringiz muvaffaqiyatli qabul qilindi. Tez orada operatorlarimiz siz bilan bog'lanishadi.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================================================
+        // i18n DATA LANGUAGE ENGINE (UZBEK & RUSSIAN)
+        // ==========================================================================
+        const localizationData = {
+            uz: {
+                navLink1: "Afzalliklarimiz",
+                navLink2: "Kurs haqida",
+                navBtn: "Kursga yozilish",
+                heroBadge: "Yangi Qabul 2026 Ochiq",
+                heroTitle: "Ustoz Habibillo rahbarligida <span>Arab Tilini</span> mukammal va tizimli o'rganing",
+                heroDesc: "Arab tili grammatikasi, fonetika hamda erkin so'zlashuv darslari eng sodda va samarali uslubda o'rgatiladi. Hoziroq ro'yxatdan o'ting va darajangizni aniqlang.",
+                heroCta: "Bepul darsga yozilish →",
+                heroSecondary: "Batafsil ma'lumot",
+                stat1: "Muvaffaqiyatli Talabalar",
+                stat2: "Natija Ko'rsatkich",
+                stat3: "Pedagogik Tajriba",
+                featTitle: "Nega aynan Habibillo Teacher?",
+                featDesc: "Sizga eng yuqori sifatli va natijaga yo'naltirilgan ta'lim berish uchun barcha sharoitlar yaratilgan.",
+                feat1Title: "Professional Metodika",
+                feat1Desc: "Murakkab qoidalar eng sodda va tushunarli jadvallar orqali vizual tarzda tushuntiriladi.",
+                feat2Title: "Mualliflik Darsliklari",
+                feat2Desc: "Ko'p yillik tajribaga asoslangan maxsus dasturlar va kitoblar yordamida o'qitiladi.",
+                feat3Title: "Jonli Muloqot Tizimi",
+                feat3Desc: "Darslar faqat nazariya emas, birinchi kundan boshlab amaliy nutqni rivojlantirishga qaratilgan.",
+                infoTitle: "Kurs davomida siz nimalarga ega bo'lasiz?",
+                infoDesc: "Bizning maqsadimiz talabalarga til qoidalarini shunchaki yodlatish emas, balki tilning ichki mantiqini chuqur anglatishdir.",
+                infoL1: "Harflarning to'g'ri maxrajlari (Fonetika)",
+                infoL2: "Sarf va Nahv qoidalari (Grammatika)",
+                infoL3: "Qur'on qiroati va tushunish ko'nikmalari",
+                infoL4: "Kundalik va professional muloqot tizimi",
+                previewTag: "Bosh Mudarris",
+                previewTeacher: "Habibillo Ustoz",
+                previewSub: "Arab tili va islomiy ilmlar bo'yicha mutaxassis",
+                previewCta: "Joyingizni Band Qiling",
+                q1Title: "Yoshingiz nechada?",
+                q1O1: "15 yoshgacha", q1O2: "16 - 20 yosh", q1O3: "21 - 25 yosh", q1O4: "26 - 35 yosh", q1O5: "36 yosh va undan katta",
+                q2Title: "Arab tili darajangiz qanday?",
+                q2O1: "Bilmayman — noldan boshlayman", q2O2: "Boshlang'ich — harf bilaman", q2O3: "O'rtacha — gaplasha olaman", q2O4: "Yuqori — yaxshi bilaman",
+                q3Title: "Arab tilini o'rganishni xohlaysizmi?",
+                q3O1: "Ha, albatta xohlayman!", q3O2: "Ha, lekin vaqtim yo'q", q3O3: "O'ylab ko'raman", q3O4: "Yo'q, o'rganmayman",
+                q4Title: "Hozir qaysi til kursida o'qiyapsiz?",
+                q4O1: "Hech qayerda o'qimayapman", q4O2: "Habibillo Teacherda o'qiyapman", q4O3: "Boshqa kursda o'qiyapman", q4O4: "O'zim mustaqil o'rganyapman",
+                q5Title: "Oylik kurs to'lovi qancha bo'lsa, qulay bo'ladi?",
+                q5O1: "50 000 so'mgacha", q5O2: "50 000 - 100 000 so'm", q5O3: "100 000 - 150 000 so'm", q5O4: "150 000 - 200 000 so'm", q5O5: "200 000 so'mdan ko'p — sifat muhim!",
+                q6Title: "Qaysi ta'lim formati sizga qulay?",
+                q6O1: "Online (uydan)", q6O2: "Offline (akademiyaga boraman)", q6O3: "Aralash (online + offline)", q6O4: "Farqi yo'q, muhimi sifatli ta'lim",
+                q7Title: "Ismingiz nima?",
+                q8Title: "Telefon raqamingiz?",
+                quizClose: "Yopish",
+                quizNext: "Keyingisi",
+                quizBack: "← Orqaga",
+                quizSubmit: "So'rovnomani yakunlash",
+                successTitle: "Rahmat!",
+                successDesc: "Ma'lumotlaringiz muvaffaqiyatli qabul qilindi. Tez orada operatorlarimiz siz bilan bog'lanishadi.",
+                stepWord: "Savol"
+            },
+            ru: {
+                navLink1: "Преимущества",
+                navLink2: "О курсе",
+                navBtn: "Записаться",
+                heroBadge: "Новый Набор 2026 Открыт",
+                heroTitle: "Изучайте <span>Арабский Язык</span> под руководством Хабибилло Устоза",
+                heroDesc: "Грамматика, фонетика и разговорные уроки арабского языка по самой простой и эффективной методике. Зарегистрируйтесь сейчас и определите свой уровень.",
+                heroCta: "Записаться на бесплатный урок →",
+                heroSecondary: "Подробнее",
+                stat1: "Успешных Студентов",
+                stat2: "Показатель Результата",
+                stat3: "Педагогический Опыт",
+                featTitle: "Почему именно Habibillo Teacher?",
+                featDesc: "Созданы все условия, чтобы дать вам самое качественное и ориентированное на результат образование.",
+                feat1Title: "Профессиональная Методика",
+                feat1Desc: "Сложные правила объясняются визуально с помощью самых простых и понятных таблиц.",
+                feat2Title: "Авторские Учебники",
+                feat2Desc: "Обучение проводится по специальным программам и книгам, основанным на многолетнем опыте.",
+                feat3Title: "Живая Система Общения",
+                feat3Desc: "Уроки — это не просто теория, а развитие практической речи с самого первого дня.",
+                infoTitle: "Что вы получите во время курса?",
+                infoDesc: "Наша цель — не просто заставить студентов зазубривать правила языка, а глубоко понять его внутреннюю логику.",
+                infoL1: "Правильное произношение букв (Фонетика)",
+                infoL2: "Правила Сарф и Нахв (Грамматика)",
+                infoL3: "Навыки чтения и понимания Корана",
+                infoL4: "Система повседневного и профессионального общения",
+                previewTag: "Главный Преподаватель",
+                previewTeacher: "Хабибилло Устоз",
+                previewSub: "Эксперт по арабскому языку и исламским наукам",
+                previewCta: "Забронировать Место",
+                q1Title: "Сколько вам лет?",
+                q1O1: "До 15 лет", q1O2: "16 - 20 лет", q1O3: "21 - 25 лет", q1O4: "26 - 35 лет", q1O5: "36 лет и старше",
+                q2Title: "Каков ваш уровень арабского языка?",
+                q2O1: "Не знаю — начну с нуля", q2O2: "Начальный — знаю буквы", q2O3: "Средний — могу общаться", q2O4: "Высокий — знаю хорошо",
+                q3Title: "Хотите ли вы изучать арабский язык?",
+                q3O1: "Да, конечно хочу!", q3O2: "Да, но нет времени", q3O3: "Я подумаю", q3O4: "Нет, не буду учить",
+                q4Title: "Где вы сейчас учитесь?",
+                q4O1: "Нигде не учусь", q4O2: "Учусь в Habibillo Teacher", q4O3: "Учусь на других курсах", q4O4: "Изучаю самостоятельно",
+                q5Title: "Какая ежемесячная оплата курса была бы удобной?",
+                q5O1: "До 50 000 сум", q5O2: "50 000 - 100 000 сум", q5O3: "100 000 - 150 000 сум", q5O4: "150 000 - 200 000 сум", q5O5: "Более 200 000 сум — важно качество!",
+                q6Title: "Какой формат обучения вам удобен?",
+                q6O1: "Онлайн (из дома)", q6O2: "Оффлайн (посещение академии)", q6O3: "Смешанный (онлайн + оффлайн)", q6O4: "Без разницы, главное — качество",
+                q7Title: "Как вас зовут?",
+                q8Title: "Ваш номер телефона?",
+                quizClose: "Закрыть",
+                quizNext: "Далее",
+                quizBack: "← Назад",
+                quizSubmit: "Завершить опрос",
+                successTitle: "Спасибо!",
+                successDesc: "Ваши данные успешно приняты. Скоро наши операторы свяжутся с вами.",
+                stepWord: "Вопрос"
+            }
+        };
+
+        let currentSystemLanguage = 'uz';
+
+        // Tillar almashtirish boshqaruv funksiyasi
+        function toggleLanguageSystem() {
+            currentSystemLanguage = currentSystemLanguage === 'uz' ? 'ru' : 'uz';
+            
+            // Tugma interfeysini yangilash
+            document.getElementById('active-lang-flag').src = `https://flagcdn.com/w20/${currentSystemLanguage === 'uz' ? 'uz' : 'ru'}.png`;
+            document.getElementById('active-lang-label').innerText = currentSystemLanguage.toUpperCase();
+            
+            // Butun sayt matnlarini bir marta yangilash
+            applyLocalizationEngine();
+        }
+
+        function applyLocalizationEngine() {
+            const currentPack = localizationData[currentSystemLanguage];
+            
+            // data-i18n elementlarini avtomat tarjima qilish
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const translationKey = element.getAttribute('data-i18n');
+                if (currentPack[translationKey]) {
+                    // Agar element ichida HTML teglari bo'lsa (span kabi) innerHTML ishlatamiz
+                    if (element.querySelector('span')) {
+                        const spanContent = element.querySelector('span').outerHTML;
+                        // Dinamik almashtirish mantiqi
+                        if(translationKey === 'heroTitle') {
+                            element.innerHTML = currentSystemLanguage === 'uz' ? 
+                                `Ustoz Habibillo rahbarligida <span>Arab Tilini</span> mukammal va tizimli o'rganing` :
+                                `Изучайте <span>Арабский Язык</span> под руководством Хабибилло Устоза`;
+                        }
+                    } else {
+                        element.innerText = currentPack[translationKey];
+                    }
+                }
+            });
+
+            // Kviz qadamlari matnini tarjima qilish
+            document.querySelectorAll('[data-step-text]').forEach(element => {
+                const stepNum = element.getAttribute('data-step-text');
+                element.innerText = `${stepNum} / 8 ${currentPack.stepWord}`;
+            });
+        }
+
+        // TELEGRAM WORKPLACE KEYS CONFIGURATION
+        const CONFIG = {
+            botToken: "8950747117:AAEeKDiB98ha324DGGMMAnFhZcATr07mZPA",
+            adminId: "7592795921"
+        };
+
+        // RUNTIME STATE APPARATUS
+        let appState = {
+            answers: { 1: "", 2: "", 3: "", 4: "", 5: "", 6: "" },
+            name: "",
+            phone: ""
+        };
+
+        // INTERSECTION OBSERVER FOR SCROLL SMOOTH ANIMATIONS
+        document.addEventListener("DOMContentLoaded", () => {
+            const animationTargets = document.querySelectorAll(
+                '.animate-fade, .animate-left, .animate-right, .animate-top'
+            );
+
+            const observerOptions = {
+                root: null,
+                threshold: 0.1, // Elementning 10% ko'ringanda trigger bo'ladi
+                rootMargin: "0px 0px -5px 0px"
+            };
+
+            const animationObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Bir marta ishlagandan keyin o'chirish
+                    }
+                });
+            }, observerOptions);
+
+            animationTargets.forEach(target => {
+                animationObserver.observe(target);
+            });
+            
+            // Boshlang'ich tilni yuklash
+            applyLocalizationEngine();
+        });
+
+        // SCROLL CONTROLLER
+        function scrollToSection(sectionId) {
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // MODAL TOGGLE ENGINE
+        function openQuizFlow() {
+            document.getElementById('quiz-app-container').style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Orqa fon skrollini to'xtatish
+            navigateTo(1);
+        }
+
+        function closeQuizFlow() {
+            document.getElementById('quiz-app-container').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Skrollni tiklash
+        }
+
+        // SLIDE ENGINE INSIDE FORM
+        function navigateTo(pageIndex) {
+            const allQuizPages = document.querySelectorAll('.quiz-card .page');
+            allQuizPages.forEach(page => {
+                page.classList.remove('active');
+            });
+            const targetedQuizPage = document.getElementById(`page-${pageIndex}`);
+            if (targetedQuizPage) {
+                targetedQuizPage.classList.add('active');
+            }
+        }
+
+        // SELECTION PROCESS MACHINE
+        function selectOption(questionId, selectedValue, element) {
+            appState.answers[questionId] = selectedValue;
+            const targetParentGroup = element.parentElement;
+            const contextButtons = targetParentGroup.querySelectorAll('.option-btn');
+            contextButtons.forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            element.classList.add('selected');
+
+            const currentControlAction = document.getElementById(`next-btn-${questionId}`);
+            if (currentControlAction) {
+                currentControlAction.disabled = false;
+            }
+        }
+
+        // LIVE INPUT ENGINE FOR NAME
+        function checkNameInput() {
+            const inputFieldNode = document.getElementById('user-name');
+            const sanitizedText = inputFieldNode.value.trim();
+            const matchingTrigger = document.getElementById('next-btn-7');
+
+            appState.name = sanitizedText;
+            if (sanitizedText.length >= 2) {
+                matchingTrigger.disabled = false;
+            } else {
+                matchingTrigger.disabled = true;
+            }
+        }
+
+        // LIVE INPUT ENGINE FOR TELEPHONE PATTERN
+        function checkPhoneInput() {
+            const phoneFieldNode = document.getElementById('user-phone');
+            let extractionValue = phoneFieldNode.value;
+
+            if (!extractionValue.startsWith("+998 ")) {
+                phoneFieldNode.value = "+998 ";
+                extractionValue = "+998 ";
+            }
+
+            const rawDigits = extractionValue.replace("+998 ", "").replace(/\s+/g, "");
+            appState.phone = extractionValue.trim();
+
+            const centralSubmitTrigger = document.getElementById('btn-submit');
+            if (rawDigits.length >= 9) {
+                centralSubmitTrigger.disabled = false;
+            } else {
+                centralSubmitTrigger.disabled = true;
+            }
+        }
+
+        // TELEGRAM WIRE DISPATCH ROUTINE
+        async function sendDataToTelegram() {
+            const submissionActionBtn = document.getElementById('btn-submit');
+            if (appState.name.length < 2) {
+                alert(currentSystemLanguage === 'uz' ? "Iltimos, ismingizni kiriting!" : "Пожалуйста, введите ваше имя!");
+                return;
+            }
+            if (appState.phone.length < 13) {
+                alert(currentSystemLanguage === 'uz' ? "Iltimos, telefon raqamingizni to'liq kiriting!" : "Пожалуйста, введите номер телефона полностью!");
+                return;
+            }
+
+            submissionActionBtn.disabled = true;
+            submissionActionBtn.innerText = currentSystemLanguage === 'uz' ? "Yuborilmoqda..." : "Отправка...";
+            
+            let textBlockMarkup = `🔔 <b>YANGI ARIZA TUSHDI! (Habibillo Teacher)</b>\n\n`;
+            textBlockMarkup += `👤 <b>Ismi:</b> ${appState.name}\n`;
+            textBlockMarkup += `📞 <b>Tel:</b> ${appState.phone}\n`;
+            textBlockMarkup += `🌐 <b>Interfeys Tili:</b> ${currentSystemLanguage.toUpperCase()}\n\n`;
+            textBlockMarkup += `📊 <b>Kviz Javoblari:</b>\n`;
+            textBlockMarkup += `───────────────────\n`;
+            textBlockMarkup += `1️⃣ <b>Yoshingiz nechada?</b>\n👉 ${appState.answers[1]}\n\n`;
+            textBlockMarkup += `2️⃣ <b>Arab tili darajangiz?</b>\n👉 ${appState.answers[2]}\n\n`;
+            textBlockMarkup += `3️⃣ <b>O'rganishni xohlaysizmi?</b>\n👉 ${appState.answers[3]}\n\n`;
+            textBlockMarkup += `4️⃣ <b>Hozir qayerda o'qiysiz?</b>\n👉 ${appState.answers[4]}\n\n`;
+            textBlockMarkup += `5️⃣ <b>Qulay kurs to'lovi?</b>\n👉 ${appState.answers[5]}\n\n`;
+            textBlockMarkup += `6️⃣ <b>Qaysi ta'lim formati?</b>\n👉 ${appState.answers[6]}\n`;
+
+            const runtimeApiEndpoint = `https://api.telegram.org/bot${CONFIG.botToken}/sendMessage`;
+            try {
+                const streamResponse = await fetch(runtimeApiEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: CONFIG.adminId,
+                        text: textBlockMarkup,
+                        parse_mode: 'HTML'
+                    })
+                });
+                if (streamResponse.ok) {
+                    setTimeout(() => {
+                        window.location.href = "https://t.me/Ustoz_8646260";
+                    }, 2000);
+                    navigateTo(9);
+                } else {
+                    alert("Xatolik yuz berdi! Tizim parametrlarini tekshiring.");
+                    submissionActionBtn.disabled = false;
+                    submissionActionBtn.innerText = currentSystemLanguage === 'uz' ? "So'rovnomani yakunlash" : "Завершить опрос";
+                }
+            } catch (networkError) {
+                console.error("Transmission interface crash state:", networkError);
+                alert("Aloqa liniyasi uzildi! Internet aloqasini tekshirib qayta urining.");
+                submissionActionBtn.disabled = false;
+                submissionActionBtn.innerText = currentSystemLanguage === 'uz' ? "So'rovnomani yakunlash" : "Завершить опрос";
+            }
+        }
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
