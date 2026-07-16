@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="uz" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Master Pro | Premium Language Suite (A1-C2)</title>
+    
+    <link href="./IELTS Master Pro _ Premium Language Suite (A1-C2) 2_files/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./IELTS Master Pro _ Premium Language Suite (A1-C2) 2_files/all.min.css">
+    <link href="./IELTS Master Pro _ Premium Language Suite (A1-C2) 2_files/css2" rel="stylesheet">
+    <script src="./IELTS Master Pro _ Premium Language Suite (A1-C2) 2_files/telegram-web-app.js.download"></script>
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --primary-gold: #fbbf24;
+            --primary-gold-hover: #f59e0b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --premium-bg: linear-gradient(135deg, #1a1a1a 0%, #3a2a00 100%);
+            --transition: all 0.3s ease;
+            --success: #10b981;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --warning: #f59e0b;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --premium-bg: linear-gradient(135deg, #fdfbfb 0%, #fdf5e6 100%);
+        }
+
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); transition: var(--transition); overflow-x: hidden; padding-top: 80px; scroll-behavior: smooth; }
+        a { text-decoration: none; color: inherit; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 5px; }
+        
+        .navbar { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(15px); border-bottom: 2px solid var(--primary-gold); transition: var(--transition); }
+        [data-theme="light"] .navbar { background-color: rgba(255, 255, 255, 0.95) !important; }
+        .nav-link:hover { color: var(--primary-gold) !important; transform: translateY(-2px); }
+        
+        #auth-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.98); display: flex; justify-content: center; align-items: center; z-index: 10000; transition: opacity 0.8s ease, visibility 0.8s; }
+        .auth-box { background: var(--card-bg); padding: 50px; border-radius: 25px; border: 2px solid var(--primary-gold); box-shadow: 0 15px 50px rgba(251, 191, 36, 0.3); width: 100%; max-width: 450px; text-align: center; animation: popUp 0.5s forwards; }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .hero-title { font-size: 3.5rem; font-weight: 900; background: linear-gradient(45deg, var(--primary-gold), #fff, var(--primary-gold)); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+        
+        .content-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transition: var(--transition); position: relative; overflow: hidden; }
+        .content-card:hover { transform: translateY(-5px); border-color: var(--primary-gold); }
+        
+        button.learn-more {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            outline: none;
+            border: 0;
+            vertical-align: middle;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: #382b22;
+            text-transform: uppercase;
+            padding: 1.25em 2em;
+            background: #fff0f0;
+            border: 2px solid #b18597;
+            border-radius: 0.75em;
+            transform-style: preserve-3d;
+            transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1);
+        }
+
+        button.learn-more::before {
+            position: absolute;
+            content: '';
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #f9c4d2;
+            border-radius: inherit;
+            box-shadow: 0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+            transform: translate3d(0, 0.75em, -1em);
+            transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+        }
+
+        button.learn-more:hover { background: #ffe9e9; transform: translate(0, 0.25em); }
+        button.learn-more:hover::before { box-shadow: 0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2; transform: translate3d(0, 0.5em, -1em); }
+        button.learn-more:active { background: #ffe9e9; transform: translate(0em, 0.75em); }
+        button.learn-more:active::before { box-shadow: 0 0 0 2px #b18597, 0 0 #ffe3e2; transform: translate3d(0, 0, -1em); }
+
+        .btn-gold { background: linear-gradient(45deg, var(--primary-gold), #fcd34d); color: #000; font-weight: 700; padding: 12px 30px; border-radius: 12px; transition: var(--transition); text-transform: uppercase; border: none; }
+        .btn-gold:hover { background: linear-gradient(45deg, #fcd34d, var(--primary-gold-hover)); transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px rgba(251,191,36,0.4); }
+        .btn-outline-gold { background: transparent; border: 2px solid var(--primary-gold); color: var(--primary-gold); font-weight: 600; padding: 10px 25px; border-radius: 10px; transition: var(--transition); }
+        .btn-outline-gold:hover { background: var(--primary-gold); color: #000; }
+
+        .progress-bar-custom { height: 10px; background: var(--bg-color); border-radius: 5px; margin: 20px 0; overflow: hidden; border: 1px solid var(--border-color); }
+        .progress-fill { height: 100%; background: var(--primary-gold); width: 0%; transition: width 0.5s ease; }
+        
+        .quiz-option { display: flex; align-items: center; background: var(--bg-color); border: 2px solid var(--border-color); padding: 15px 20px; margin-bottom: 12px; border-radius: 12px; cursor: pointer; transition: var(--transition); font-size: 1.1rem; width: 100%; }
+        .quiz-option:hover, .quiz-option.selected { background: rgba(251, 191, 36, 0.1); border-color: var(--primary-gold); transform: translateX(5px); }
+
+        .premium-badge { position: absolute; top: 15px; right: -35px; background: var(--primary-gold); color: #000; padding: 5px 40px; transform: rotate(45deg); font-weight: 900; font-size: 0.8rem; letter-spacing: 1px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        #premium-content-area { display: none; background: var(--premium-bg); padding: 80px 0; border-top: 5px solid var(--primary-gold); position: relative; }
+
+        .game-board { background: var(--bg-color); border: 2px dashed var(--primary-gold); border-radius: 20px; padding: 30px; text-align: center; }
+        .scrambled-word { font-size: 3rem; font-weight: 900; letter-spacing: 10px; color: var(--primary-gold); text-transform: uppercase; margin-bottom: 20px; }
+        .game-input { font-size: 1.5rem; text-align: center; width: 80%; max-width: 400px; margin: 0 auto 20px; background: transparent; border: none; border-bottom: 3px solid var(--primary-gold); color: var(--text-color); outline: none; display:block; }
+        
+        .syn-word, .syn-target { background: var(--bg-color); border: 2px solid var(--border-color); padding: 15px; text-align: center; border-radius: 10px; cursor: pointer; font-size: 1.1rem; font-weight: bold; transition: var(--transition); }
+        .syn-selected { background: var(--primary-gold); color: #000; border-color: var(--primary-gold); transform: scale(1.05); }
+        .syn-matched { background: var(--success) !important; color: white !important; border-color: var(--success) !important; cursor: default; opacity: 0.7; }
+        
+        #toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 10000; }
+        .custom-toast { background: var(--card-bg); color: var(--text-color); border-left: 6px solid var(--primary-gold); padding: 20px 30px; border-radius: 12px; margin-top: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.1rem; animation: slideInRight 0.4s forwards; }
+        @keyframes slideInRight { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        .suite-sidebar { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; }
+        .suite-tab-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 15px; margin-bottom: 8px; border-radius: 10px; background: transparent; border: 1px solid transparent; color: var(--text-color); font-weight: 600; transition: var(--transition); text-align: left; }
+        .suite-tab-btn:hover, .suite-tab-btn.active { background: rgba(251, 191, 36, 0.15); border-color: var(--primary-gold); color: var(--primary-gold); }
+        .level-tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 5px; font-weight: bold; text-transform: uppercase; margin-left: auto; }
+        .tag-a1 { background: #10b981; color: #fff; }
+        .tag-a2 { background: #3b82f6; color: #fff; }
+        .tag-b1 { background: #8b5cf6; color: #fff; }
+        .tag-b2 { background: #ec4899; color: #fff; }
+        .tag-c1 { background: #f59e0b; color: #000; }
+        .tag-c2 { background: #ef4444; color: #fff; }
+
+        .drop-zone { min-height: 60px; background: rgba(0,0,0,0.2); border: 2px dashed var(--border-color); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; align-items: center; justify-content: center; }
+        .drag-word { background: var(--primary-gold); color: #000; padding: 8px 15px; border-radius: 8px; cursor: grab; font-weight: bold; user-select: none; }
+        .interactive-console { font-family: 'Fira Code', monospace; background: #0b0f19; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; color: #38bdf8; position: relative; }
+        .speaking-timer { font-size: 3.5rem; font-weight: bold; color: var(--pink); font-family: 'Fira Code', monospace; text-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
+
+        /* JONLI YANGI ELEMENTLAR: OSON MAKTAB (GRAMMAR SCHOOL) */
+        .notebook-box { background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); border-left: 8px solid #f1c40f; padding: 20px; border-radius: 15px; margin-top: 15px; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+        .notebook-title { font-weight: bold; color: #f1c40f; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+        .notebook-text { font-family: 'Fira Code', monospace; background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; color: #fff; border: 1px dashed rgba(255,255,255,0.2); margin-top: 10px; }
+        .btn-notebook-done { background: #e67e22; color: white; font-weight: bold; border: none; border-radius: 8px; padding: 6px 15px; margin-top: 10px; transition: var(--transition); font-size: 0.9rem; }
+        .btn-notebook-done:hover { background: #d35400; transform: scale(1.05); }
+        
+        .easy-lesson-card { background: #1e293b; border: 2px solid #3b82f6; border-radius: 20px; padding: 25px; margin-bottom: 25px; transition: var(--transition); }
+        .easy-lesson-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 15px; margin-bottom: 15px; }
+        .easy-badge { background: #3b82f6; color: white; font-weight: bold; font-size: 0.8rem; padding: 4px 12px; border-radius: 5px; }
+
+        .library-card { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); border: 1px solid #4b5563; border-radius: 15px; padding: 20px; transition: var(--transition); height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        .library-card:hover { border-color: #fbbf24; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(251,191,36,0.15); }
+
+        /* From Uiverse.io by vinodjangid07 */ 
+.Btn {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  position: relative;
+  /* overflow: hidden; */
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.svgContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.8px;
+  border-radius: 10px;
+  transition: all .3s;
+  border: 1px solid rgba(156, 156, 156, 0.466);
+}
+
+.BG {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: #f09433;
+  background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background: -webkit-linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f09433', endColorstr='#bc1888',GradientType=1 );
+  z-index: -1;
+  border-radius: 9px;
+  pointer-events: none;
+  transition: all .3s;
+}
+
+.Btn:hover .BG {
+  transform: rotate(35deg);
+  transform-origin: bottom;
+}
+
+.Btn:hover .svgContainer {
+  background-color: rgba(156, 156, 156, 0.466);
+}
+
+
+/* From Uiverse.io by vinodjangid07 */ 
+.Btn {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  position: relative;
+  /* overflow: hidden; */
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.svgContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  backdrop-filter: blur(0px);
+  letter-spacing: 0.8px;
+  border-radius: 10px;
+  transition: all 0.3s;
+  border: 1px solid rgba(156, 156, 156, 0.466);
+}
+
+.BG {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: #24a1de;
+  z-index: -1;
+  border-radius: 10px;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.Btn:hover .BG {
+  transform: rotate(35deg);
+  transform-origin: bottom;
+}
+
+.Btn:hover .svgContainer {
+  border: 1px solid rgba(226, 226, 226, 0.466);
+  background-color: rgba(204, 204, 204, 0.466);
+  backdrop-filter: blur(4px);
+}
+
+
+
+    </style>
+</head>
+<body>
+
+    <div id="auth-layer" style="display: none;">
+        <div class="auth-box">
+            <div class="mb-4">
+                <i class="fas fa-graduation-cap" style="font-size: 5rem; color: var(--primary-gold); text-shadow: 0 0 20px rgba(251,191,36,0.5);"></i>
+            </div>
+            <h1 style="color: var(--primary-gold); font-weight: 900; font-size: 2.5rem;">IELTS PRO</h1>
+            <p class="text-muted mb-4" style="font-size: 1.1rem;">Kelajagingizni biz bilan quring. O'z ismingizni kiriting.</p>
+            
+            <form id="authForm">
+                <input type="text" id="userName" class="form-control bg-transparent text-white border-secondary mb-3" placeholder="Ismingiz" required="" autocomplete="off" style="padding: 15px; font-size: 1.1rem;">
+                <button type="submit" class="btn btn-gold w-100 mt-3" style="font-size: 1.2rem; padding: 15px;">Darslarni Boshlash <i class="fas fa-rocket ms-2"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-lg">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-white" href="http://127.0.0.1:5500/index.html#" onclick="window.scrollTo(0,0)">
+                <i class="fas fa-gem me-2" style="color: var(--primary-gold); font-size: 2rem;"></i> 
+                <span>IELTS <span style="color:var(--primary-gold)">MASTER</span></span>
+            </a>
+            <button class="navbar-toggler" style="background:var(--primary-gold);" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars text-dark"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-white" href="http://127.0.0.1:5500/index.html#free-videos"><i class="fas fa-play-circle"></i> Video Darslar</a></li>
+                    <li class="nav-item"><a class="nav-link text-info fw-bold" href="http://127.0.0.1:5500/index.html#grammar-school"><i class="fas fa-school"></i> Grammar School (Oson)</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="http://127.0.0.1:5500/index.html#basic-test"><i class="fas fa-file-alt"></i> Level Test</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="http://127.0.0.1:5500/index.html#suite-hub"><i class="fas fa-award"></i> 20 Pro Mashg'ulot</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="http://127.0.0.1:5500/index.html#premium-content-area"><i class="fas fa-star"></i> Pro O'yinlar</a></li>
+                    <li class="nav-item"><a class="nav-link text-success fw-bold" href="http://127.0.0.1:5500/index.html#online-library"><i class="fas fa-book-open"></i> Kutubxona</a></li>
+                    
+                    <li class="nav-item dropdown ms-2">
+                        <a class="nav-link text-white dropdown-toggle" href="http://127.0.0.1:5500/index.html#" data-bs-toggle="dropdown"><i class="fas fa-cog"></i> Sozlamalar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark" style="border: 1px solid var(--primary-gold);">
+                            <li><a class="dropdown-item" href="http://127.0.0.1:5500/index.html#" onclick="toggleTheme()"><i class="fas fa-adjust"></i> Tungi/Kunduzgi</a></li>
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li><a class="dropdown-item text-warning" href="http://127.0.0.1:5500/index.html#" onclick="clearSession()"><i class="fas fa-sign-out-alt"></i> Akkauntdan chiqish</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" style="display: block;">
+        
+        <section class="hero-section container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="badge bg-dark border border-warning text-warning mb-3 px-3 py-2 rounded-pill shadow">
+                        <i class="fas fa-star"></i> Premium Kontent
+                    </div>
+                    <h1 class="hero-title">Ingliz Tilini Mukammal O'rganing</h1>
+                    <p class="lead mt-4 mb-5" style="font-size: 1.3rem; line-height: 1.8;">
+                        Salom <b id="displayUserName" style="color: var(--primary-gold);">Mohizar</b>! Siz uchun tayyorlangan maxsus aqlni charxlovchi topshiriqlar va video darsliklar bilan tanishing.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="http://127.0.0.1:5500/index.html#grammar-school" class="btn btn-info btn-lg text-dark fw-bold"><i class="fas fa-baby-carriage"></i> Yangi boshlovchilar uchun darslar</a>
+                        <a href="http://127.0.0.1:5500/index.html#suite-hub" class="btn btn-gold btn-lg shadow-lg"><i class="fas fa-award"></i> 20 interaktiv mashg'ulot</a>
+                        <a href="http://127.0.0.1:5500/index.html#premium-content-area" class="btn btn-outline-gold btn-lg"><i class="fas fa-gamepad"></i> Mini O'yinlar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEOLAR -->
+        <section id="free-videos" class="container mt-5 pt-5">
+            <div class="text-center mb-5">
+                <h6 style="color: var(--primary-gold); letter-spacing: 3px; text-transform: uppercase;">Video Platforma</h6>
+                <h2 style="font-size: 2.5rem; font-weight: 800;">Foydali Video Darsliklar</h2>
+                <div style="width: 100px; height: 4px; background: var(--primary-gold); margin: 20px auto;"></div>
+            </div>
+            
+            <div class="row g-5 justify-content-center">
+                <div class="col-lg-5 col-md-10">
+                    <div class="content-card h-100 text-center" style="border: 2px solid #b18597;">
+                        <h3 class="fw-bold mb-3 text-white">Ingliz Tiliga Kirib Kelish</h3>
+                        <p class="text-muted mb-5" style="background-color: white;">Birinchi qadam: Gantt uslubida tushuntirilgan ushbu darslik orqali ingliz tilining eng muhim poydevorini o'rganasiz. YouTube orqali ko'rish uchun quyidagi tugmani bosing.</p>
+                         
+                        <a href="https://youtu.be/-LgrMv4BDdY?si=CYox_xLvrkTX3qz2" target="_blank">
+                            <button class="learn-more"> darsni ko'rish </button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-10">
+                    <div class="content-card h-100 text-center" style="border: 2px solid #b18597;">
+                        <h3 class="fw-bold mb-3 text-white">Grammar Master B1-B2</h3>
+                        <p class="text-muted mb-5" style="background-color: white;">Ikkinchi qadam: Murakkab grammatik tuzilmalar va ularning nutqda to'g'ri ishlatilish qoidalari.</p>
+                        
+                        <a href="https://www.youtube.com/watch?v=ZRMLtTCA_Zw" target="_blank">
+                            <button class="learn-more"> darsni ko'rish </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-5 justify-content-center">
+                <div class="col-lg-5 col-md-10">
+                    <div class="content-card h-100 text-center" style="border: 2px solid #b18597;">
+                        <h3 class="fw-bold mb-3 text-white">Ingliz Tili juda kuchli dars</h3>
+                        <p class="text-muted mb-5" style="background-color: white;">bu bilan siz ingiliz tili bilimingizni sezilarli ruhan va oddiy ravishda oshirasiz</p>
+                        
+                        <a href="https://youtu.be/b8WNIqCdeq0?si=s09RtLq3mrvqOwEE" target="_blank">
+                            <button class="learn-more"> darsni ko'rish </button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 col-md-10">
+                    <div class="content-card h-100 text-center" style="border: 2px solid #b18597;">
+                        <h3 class="fw-bold mb-3 text-white">ingiliz tilini tez o'rganish</h3>
+                        <p class="text-muted mb-5" style="background-color: white;">juda profissioanl ustoz yordamida ingiliz tilini juda tez o'rganasiz </p>
+                        
+                        <a href="https://youtu.be/T0LwIvtuH08?si=8bPUYrCcZx2lZbzW" target="_blank">
+                            <button class="learn-more"> darsni ko'rish </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERAKTIV GRAMMAR SCHOOL BO'LIMI (YANGI BOSHLAYDIGANLAR UCHUN) -->
+        <section id="grammar-school" class="container mt-5 pt-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-info text-dark px-4 py-2 rounded-pill mb-2 fw-bold" style="font-size: 0.9rem;"><i class="fas fa-graduation-cap"></i> JUNIOR SCHOOL</span>
+                <h2 class="display-5 text-white" style="font-weight: 900;">Yangi Boshlovchilar Uchun Sodda Darslar</h2>
+                <p class="text-muted">Har bir testdan oldin mavzuni o'rganing, daftaringizga qayd qiling va bilimingizni sinab ko'ring!</p>
+                <div style="width: 120px; height: 5px; background: #3b82f6; margin: 15px auto; border-radius: 10px;"></div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-xl-10 col-lg-12">
+                    
+                    <!-- LIK-1: TO BE -->
+                    <div class="easy-lesson-card">
+                        <div class="easy-lesson-header">
+                            <h4 class="text-warning fw-bold mb-0"><i class="fas fa-book"></i> Dars 1: Verb "TO BE" (Am, Is, Are)</h4>
+                            <span class="easy-badge">A1 Boshlang'ich</span>
+                        </div>
+                        <p class="text-light fs-6" style="line-height: 1.8;">
+                            Ingliz tilida eng birinchi o'rganiladigan narsa bu <b>To Be</b> fe'lidir. U o'zbek tiliga <b>"man, miz, san, siz, dir"</b> deb tarjima qilinadi va gapda hech qanday ish-harakat bo'lmaganda faqat shaxs yoki narsaning holatini, kimligini ifodalash uchun ishlatiladi.<br>
+                            📌 <b>Qoida:</b><br>
+                            • <b>I</b> uchun -&gt; <b>am</b> (I am a programmer - Men dasturchiman)<br>
+                            • <b>He, She, It</b> uchun -&gt; <b>is</b> (He is smart - U aqlli)<br>
+                            • <b>We, You, They</b> uchun -&gt; <b>are</b> (They are students - Ular talabalar)
+                        </p>
+                        <div class="notebook-box">
+                            <div class="notebook-title"><i class="fas fa-pen-fancy"></i> DIQQAT! DAFTARGA YOZIB OLING:</div>
+                            <div class="notebook-text">
+                                Formula: Subject + am/is/are + Object.<br>
+                                Inkor shakli: Subject + am/is/are + NOT + Object. (I am not a doctor)<br>
+                                Savol shakli: Am/Is/Are + Subject + Object? (Are you ready?)
+                            </div>
+                            <button class="btn-notebook-done" onclick="markNotebookDone(1, this)">Daftarimga yozib oldim! ✍️</button>
+                        </div>
+                        <div class="mt-4 p-3 bg-dark rounded border border-secondary">
+                            <h5 class="text-info mb-3">📝 Ushbu dars bo'yicha mini-test:</h5>
+                            <p class="text-white">"JavaScript ___ an incredibly popular programming language in 2026."</p>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(true, this)">A) is</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">B) are</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">C) am</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIK-2: PRESENT SIMPLE -->
+                    <div class="easy-lesson-card">
+                        <div class="easy-lesson-header">
+                            <h4 class="text-warning fw-bold mb-0"><i class="fas fa-book"></i> Dars 2: Present Simple (Oddiy Hozirgi Zamon)</h4>
+                            <span class="easy-badge">A1 Boshlang'ich</span>
+                        </div>
+                        <p class="text-light fs-6" style="line-height: 1.8;">
+                            Doimiy takrorlanadigan, odat tusiga kirgan ish-harakatlar yoki umumiy haqiqatlarni aytish uchun <b>Present Simple</b> ishlatiladi. Masalan, har kuni kod yozishingiz, suvning 100 darajada qaynashi va hokazo.<br>
+                            📌 <b>Muhim Qoida:</b><br>
+                            Agar gapda ish-harakatni bajaruvchi <b>He, She, It</b> (3-shaxs birlik) bo'lsa, fe'lning oxiriga <b>-s</b> yoki <b>-es</b> qo'shimchasi qo'shiladi! <b>I, We, You, They</b> bo'lganda esa fe'l o'zi qoladi.
+                        </p>
+                        <div class="notebook-box">
+                            <div class="notebook-title"><i class="fas fa-pen-fancy"></i> DIQQAT! DAFTARGA YOZIB OLING:</div>
+                            <div class="notebook-text">
+                                Positive: He writes Python code. / I write Python code.<br>
+                                Inkor va Savolda DO va DOES yordamchi fe'llari ishlatiladi. DOES kelganda fe'ldagi -s qo'shimchasi tushib qoladi! (He does not write code.)
+                            </div>
+                            <button class="btn-notebook-done" onclick="markNotebookDone(2, this)">Daftarimga yozib oldim! ✍️</button>
+                        </div>
+                        <div class="mt-4 p-3 bg-dark rounded border border-secondary">
+                            <h5 class="text-info mb-3">📝 Ushbu dars bo'yicha mini-test:</h5>
+                            <p class="text-white">"My older brother ___ global variables in his software projects."</p>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">A) use</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(true, this)">B) uses</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">C) using</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIK-3: PRONOUNS -->
+                    <div class="easy-lesson-card">
+                        <div class="easy-lesson-header">
+                            <h4 class="text-warning fw-bold mb-0"><i class="fas fa-book"></i> Dars 3: Personal Pronouns (Kishilik Olmoshlari)</h4>
+                            <span class="easy-badge">A1 Boshlang'ich</span>
+                        </div>
+                        <p class="text-light fs-6" style="line-height: 1.8;">
+                            Olmoshlar ismlar o'rnida kelib, bir so'zning qayta-qayta takrorlanishidan qutqaradi. <br>
+                            • <b>I</b> (Men), <b>You</b> (Siz/Sen), <b>He</b> (U - o'g'il bolaga), <b>She</b> (U - qiz bolaga), <b>It</b> (U - jonsiz narsa va hayvonlarga), <b>We</b> (Biz), <b>They</b> (Ular).<br>
+                            Obyekt olmoshlari esa gapda to'ldiruvchi bo'ladi: <b>me</b> (meni/menga), <b>him</b> (uni/unga), <b>her</b> (uni/unga qizlarga), <b>us</b> (bizni/bizga).
+                        </p>
+                        <div class="notebook-box">
+                            <div class="notebook-title"><i class="fas fa-pen-fancy"></i> DIQQAT! DAFTARGA YOZIB OLING:</div>
+                            <div class="notebook-text">
+                                Egalik olmoshlari (Mening, Sening...): My, Your, His, Her, Its, Our, Their.<br>
+                                Misol: This is my keyboard. (Bu mening klaviaturam). Give it to me (Uni menga ber).
+                            </div>
+                            <button class="btn-notebook-done" onclick="markNotebookDone(3, this)">Daftarimga yozib oldim! ✍️</button>
+                        </div>
+                        <div class="mt-4 p-3 bg-dark rounded border border-secondary">
+                            <h5 class="text-info mb-3">📝 Ushbu dars bo'yicha mini-test:</h5>
+                            <p class="text-white">"Javohir created a script. This custom speed-typing website belongs to ___."</p>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">A) he</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(true, this)">B) him</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">C) his</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIK-4: ARTICLES -->
+                    <div class="easy-lesson-card">
+                        <div class="easy-lesson-header">
+                            <h4 class="text-warning fw-bold mb-0"><i class="fas fa-book"></i> Dars 4: Articles (A, An, The)</h4>
+                            <span class="easy-badge">A2 Quyi O'rta</span>
+                        </div>
+                        <p class="text-light fs-6" style="line-height: 1.8;">
+                            Ingliz tilida otlarning oldidan artikllar ishlatiladi. Bu o'zbek tilida yo'q tushuncha.<br>
+                            • <b>A / An</b> - Noaniq artikl. Birlikdagi sanaladigan otlar oldidan "bitta xohlagan" degan ma'noda ishlatiladi. Undosh tovushdan boshlansa <b>A</b> (a computer), unli tovushdan boshlansa <b>An</b> (an application) qo'yiladi.<br>
+                            • <b>The</b> - Aniqlik artikli. Tinglovchiga qaysi narsa haqida gap ketayotgani aniq bo'lsa yoki u narsa dunyoda bitta bo'lsa ishlatiladi.
+                        </p>
+                        <div class="notebook-box">
+                            <div class="notebook-title"><i class="fas fa-pen-fancy"></i> DIQQAT! DAFTARGA YOZIB OLING:</div>
+                            <div class="notebook-text">
+                                A/An faqat birlikda ishlatiladi, ko'plik otlar oldidan aslo ishlatilmaydi! (A books deyish xato❌).<br>
+                                The artikli ham birlik, ham ko'plik otlar bilan ishlatilaveradi. (The internet, the servers).
+                            </div>
+                            <button class="btn-notebook-done" onclick="markNotebookDone(4, this)">Daftarimga yozib oldim! ✍️</button>
+                        </div>
+                        <div class="mt-4 p-3 bg-dark rounded border border-secondary">
+                            <h5 class="text-info mb-3">📝 Ushbu dars bo'yicha mini-test:</h5>
+                            <p class="text-white">"I bought ___ new Samsung smartphone yesterday because my old one broke."</p>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(true, this)">A) a</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">B) an</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">C) the</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIK-5: PLURAL NOUNS -->
+                    <div class="easy-lesson-card">
+                        <div class="easy-lesson-header">
+                            <h4 class="text-warning fw-bold mb-0"><i class="fas fa-book"></i> Dars 5: Plural Nouns (Otlarning Ko'plik Shakli)</h4>
+                            <span class="easy-badge">A2 Quyi O'rta</span>
+                        </div>
+                        <p class="text-light fs-6" style="line-height: 1.8;">
+                            Otlar ko'plik shakliga o'tganda odatda oxiriga <b>-s</b> yoki <b>-es</b> qo'shimchasi qo'shiladi. Masalan: <i>key -&gt; keys, bug -&gt; bugs</i>.<br>
+                            Lekin ingliz tilida butunlay o'zgarib ketadigan <b>Noto'g'ri ko'plikdagi otlar</b> ham bor. Ularni yodlab olish shart!<br>
+                            • Man -&gt; Men (Erkaklar), Woman -&gt; Women (Ayollar), Child -&gt; Children (Bolalar), Mouse -&gt; Mice (Sichqonlar).
+                        </p>
+                        <div class="notebook-box">
+                            <div class="notebook-title"><i class="fas fa-pen-fancy"></i> DIQQAT! DAFTARGA YOZIB OLING:</div>
+                            <div class="notebook-text">
+                                Agar so'z -ch, -sh, -x, -s harflari bilan tugasa, -es qo'shiladi: Box -&gt; Boxes, Watch -&gt; Watches.<br>
+                                Agar so'z -y bilan tugasa va undan oldin undosh harf kelsa, 'y' harfi 'i' ga aylanadi: Country -&gt; Countries.
+                            </div>
+                            <button class="btn-notebook-done" onclick="markNotebookDone(5, this)">Daftarimga yozib oldim! ✍️</button>
+                        </div>
+                        <div class="mt-4 p-3 bg-dark rounded border border-secondary">
+                            <h5 class="text-info mb-3">📝 Ushbu dars bo'yicha mini-test:</h5>
+                            <p class="text-white">"There are three ___ working on the server side code deployment."</p>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">A) mans</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(true, this)">B) men</button>
+                                <button class="btn btn-outline-light text-start" onclick="checkEasyQuiz(false, this)">C) manes</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 20-IN-1 PROFESSIONAL SUITE HUB -->
+        <section id="suite-hub" class="container mt-5 pt-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2 fw-bold">A1 DAN C2 GACHA TO'LIQ KURS</span>
+                <h2 class="display-5 fw-black text-white" style="font-weight: 900;">20 Professional Interaktiv Topshiriq</h2>
+                <p class="text-muted">Boshlang'ich darajadan to professional (C2) darajagacha aqlni charxlovchi maxsus o'yinlar va mantiqiy mashqlar tizimi.</p>
+                <div style="width: 150px; height: 5px; background: linear-gradient(to right, var(--primary-gold), var(--pink)); margin: 15px auto; border-radius: 10px;"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-12">
+                    <div class="suite-sidebar">
+                        <h5 class="text-warning mb-3 fw-bold"><i class="fas fa-list-ol"></i> Topshiriqlar Ro'yxati</h5>
+                        <div class="d-flex flex-column" id="suiteTabsList">
+                    <button class="suite-tab-btn active" onclick="selectSuiteTask(0)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>1. Vocab Flashcard Matcher</span>
+                        <span class="level-tag tag-a1">A1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(1)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>2. Basic Pronoun Filler</span>
+                        <span class="level-tag tag-a1">A1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(2)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>3. Daily Routine Constructor</span>
+                        <span class="level-tag tag-a1">A1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(3)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>4. E-Commerce Shopping Simulator</span>
+                        <span class="level-tag tag-a2">A2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(4)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>5. Irregular Verbs Speed Run</span>
+                        <span class="level-tag tag-a2">A2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(5)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>6. Prepositions of Code Location</span>
+                        <span class="level-tag tag-a2">A2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(6)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>7. Phrasal Verb Decrypter</span>
+                        <span class="level-tag tag-b1">B1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(7)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>8. Idiom of the Day Guessing</span>
+                        <span class="level-tag tag-b1">B1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(8)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>9. Passive Voice Transformer</span>
+                        <span class="level-tag tag-b1">B1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(9)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>10. Prefix/Suffix Word Builder</span>
+                        <span class="level-tag tag-b2">B2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(10)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>11. Collocation Master Sorter</span>
+                        <span class="level-tag tag-b2">B2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(11)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>12. Error Correction Detective</span>
+                        <span class="level-tag tag-b2">B2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(12)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>13. Advanced Cleft Sentence Reformer</span>
+                        <span class="level-tag tag-c1">C1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(13)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>14. Inversion Dramatic Constructor</span>
+                        <span class="level-tag tag-c1">C1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(14)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>15. Nuance and Synonym Discriminator</span>
+                        <span class="level-tag tag-c1">C1</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(15)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>16. Subjunctive Mood Solver</span>
+                        <span class="level-tag tag-c2">C2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(16)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>17. Master Idiom &amp; Metaphor Translator</span>
+                        <span class="level-tag tag-c2">C2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(17)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>18. Complex Rhetorical Pattern Builder</span>
+                        <span class="level-tag tag-c2">C2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(18)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>19. Advanced Word Ladder</span>
+                        <span class="level-tag tag-c2">C2</span>
+                    </button>
+                
+                    <button class="suite-tab-btn " onclick="selectSuiteTask(19)">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>20. IELTS Speaking Simulator &amp; Timer</span>
+                        <span class="level-tag tag-c2">C2</span>
+                    </button>
+                </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-md-12">
+                    <div class="content-card" style="border: 2px solid var(--primary-gold); min-height: 500px;" id="taskExecutionCard">
+                        <div id="taskPremiumBadge" class="premium-badge tag-a1">A1 LEVEL</div>
+                        <h3 class="fw-bold text-white mb-2" id="taskTitle">1. Vocab Flashcard Matcher</h3>
+                        <p class="text-muted mb-4" id="taskDesc">Dasturlash dunyosiga tegishli eng asosiy so'zlarning inglizcha tarjimasini toping va moslang.</p>
+                        <hr class="border-secondary mb-4">
+                        
+                        <div id="taskInteractiveArea" style="min-height: 250px;">
+                    <p class="text-info mb-3"><i class="fas fa-info-circle"></i> Chap tomondagi so'zni tanlang va o'ng tomondagi mos tarjimasini tanlab bosing!</p>
+                    <div class="row g-3">
+                        <div class="col-6 border-end border-secondary">
+                            <div class="d-flex flex-column gap-2">
+                                <div class="syn-word" id="matchL_Xatolik" onclick="clickMatchLeft(&#39;Xatolik&#39;)">Xatolik</div><div class="syn-word" id="matchL_Kompilyator" onclick="clickMatchLeft(&#39;Kompilyator&#39;)">Kompilyator</div><div class="syn-word" id="matchL_Dasturchi" onclick="clickMatchLeft(&#39;Dasturchi&#39;)">Dasturchi</div><div class="syn-word" id="matchL_ManbaKodi" onclick="clickMatchLeft(&#39;Manba Kodi&#39;)">Manba Kodi</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-column gap-2">
+                                <div class="syn-target" id="matchR_Compiler" onclick="clickMatchRight(&#39;Compiler&#39;)">Compiler</div><div class="syn-target" id="matchR_Bug" onclick="clickMatchRight(&#39;Bug&#39;)">Bug</div><div class="syn-target" id="matchR_Programmer" onclick="clickMatchRight(&#39;Programmer&#39;)">Programmer</div><div class="syn-target" id="matchR_SourceCode" onclick="clickMatchRight(&#39;Source Code&#39;)">Source Code</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top border-secondary">
+                            <button class="btn btn-outline-gold" id="btnResetTask" onclick="resetCurrentSuiteTask()"><i class="fas fa-sync"></i> Qaytadan boshlash</button>
+                            <button class="btn btn-gold" id="btnCheckTask" onclick="checkCurrentSuiteTask()">Tekshirish <i class="fas fa-check-double ms-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STANDART LEVEL TEST -->
+        <section id="basic-test" class="container mt-5 mb-5 pb-5 pt-5">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 800;">Umumiy Darajani Aniqlash Testi</h2>
+            </div>
+            <div class="content-card mx-auto" id="basicQuizBox" style="max-width: 800px;">
+                <div class="progress-bar-custom"><div class="progress-fill" id="basicProgress"></div></div>
+                <div id="basicQuizContent"><div class="mb-4 text-start"><h5 class="fw-bold mb-3">1. I ___ to music right now.</h5><label class="quiz-option" onclick="selectBasicOpt(0, 0, this)">
+                                <input type="radio" name="bq0" value="0" style="display:none;"> listen
+                             </label><label class="quiz-option" onclick="selectBasicOpt(0, 1, this)">
+                                <input type="radio" name="bq0" value="1" style="display:none;"> am listening
+                             </label><label class="quiz-option" onclick="selectBasicOpt(0, 2, this)">
+                                <input type="radio" name="bq0" value="2" style="display:none;"> listened
+                             </label></div><div class="mb-4 text-start"><h5 class="fw-bold mb-3">2. She ___ seen that movie already.</h5><label class="quiz-option" onclick="selectBasicOpt(1, 0, this)">
+                                <input type="radio" name="bq1" value="0" style="display:none;"> has
+                             </label><label class="quiz-option" onclick="selectBasicOpt(1, 1, this)">
+                                <input type="radio" name="bq1" value="1" style="display:none;"> have
+                             </label><label class="quiz-option" onclick="selectBasicOpt(1, 2, this)">
+                                <input type="radio" name="bq1" value="2" style="display:none;"> is
+                             </label></div><div class="mb-4 text-start"><h5 class="fw-bold mb-3">3. If I ___ you, I would study harder.</h5><label class="quiz-option" onclick="selectBasicOpt(2, 0, this)">
+                                <input type="radio" name="bq2" value="0" style="display:none;"> am
+                             </label><label class="quiz-option" onclick="selectBasicOpt(2, 1, this)">
+                                <input type="radio" name="bq2" value="1" style="display:none;"> was
+                             </label><label class="quiz-option" onclick="selectBasicOpt(2, 2, this)">
+                                <input type="radio" name="bq2" value="2" style="display:none;"> were
+                             </label></div><div class="mb-4 text-start"><h5 class="fw-bold mb-3">4. The book ___ by Shakespeare.</h5><label class="quiz-option" onclick="selectBasicOpt(3, 0, this)">
+                                <input type="radio" name="bq3" value="0" style="display:none;"> was written
+                             </label><label class="quiz-option" onclick="selectBasicOpt(3, 1, this)">
+                                <input type="radio" name="bq3" value="1" style="display:none;"> wrote
+                             </label><label class="quiz-option" onclick="selectBasicOpt(3, 2, this)">
+                                <input type="radio" name="bq3" value="2" style="display:none;"> has written
+                             </label></div><div class="mb-4 text-start"><h5 class="fw-bold mb-3">5. By next year, I ___ graduated.</h5><label class="quiz-option" onclick="selectBasicOpt(4, 0, this)">
+                                <input type="radio" name="bq4" value="0" style="display:none;"> will have
+                             </label><label class="quiz-option" onclick="selectBasicOpt(4, 1, this)">
+                                <input type="radio" name="bq4" value="1" style="display:none;"> will be
+                             </label><label class="quiz-option" onclick="selectBasicOpt(4, 2, this)">
+                                <input type="radio" name="bq4" value="2" style="display:none;"> have
+                             </label></div></div>
+                <button class="btn btn-gold w-100 mt-4 py-3 fs-5 shadow" onclick="submitBasicQuiz()">Natijani Hisoblash <i class="fas fa-calculator"></i></button>
+            </div>
+            <div id="basicQuizResult" class="content-card text-center mx-auto" style="display: none; max-width: 600px; border: 3px solid var(--primary-gold);">
+                <i class="fas fa-chart-pie fa-4x text-warning mb-3"></i>
+                <h2 class="fw-bold">Test Yakunlandi!</h2>
+                <div class="display-4 fw-bold my-4" id="basicScoreText" style="color: var(--primary-gold);"></div>
+                <h4 id="basicLevelText" class="text-light bg-dark p-3 rounded shadow"></h4>
+                <button class="btn btn-outline-gold mt-4 px-5" onclick="resetBasicQuiz()">Qaytadan Urinish</button>
+            </div>
+        </section>
+
+        <!-- ONLINE ONLINE KUTUBXONA VA FOYDALI SAYTLAR (YANGI FOYDALI KONTENT) -->
+        <section id="online-library" class="container mt-5 pt-5 pb-5">
+            <div class="text-center mb-5">
+                <span class="badge bg-success text-white px-3 py-2 rounded-pill mb-2 fw-bold"><i class="fas fa-book"></i> OPEN RESOURCE ALLIANCE</span>
+                <h2 class="display-5 text-white" style="font-weight: 900;">Xalqaro Kitoblar Va Foydali Saytlar</h2>
+                <p class="text-muted">Dunyoning eng nufuzli ingliz tili platformalari va bepul kitob resurslariga to'g'ridan-to'g'ri kirish.</p>
+                <div style="width: 100px; height: 4px; background: #10b981; margin: 15px auto;"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="library-card">
+                        <div>
+                            <h5 class="text-warning fw-bold mb-2"><i class="fas fa-university"></i> Cambridge English</h5>
+                            <p class="text-muted small">IELTS imtihoni tashkilotchilaridan rasmiy test namunalari, grammatik qo'llanmalar va o'quv materiallari.</p>
+                        </div>
+                        <a href="https://www.cambridgeenglish.org/" target="_blank" class="btn btn-sm btn-outline-gold mt-3">Saytga o'tish <i class="fas fa-external-link-alt ms-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="library-card">
+                        <div>
+                            <h5 class="text-info fw-bold mb-2"><i class="fas fa-passport"></i> British Council</h5>
+                            <p class="text-muted small">Boshlang'ich (A1) darajadan eng yuqori darajagacha bo'lgan darsliklar va audio eshittirishlar to'plami.</p>
+                        </div>
+                        <a href="https://learnenglish.britishcouncil.org/" target="_blank" class="btn btn-sm btn-outline-info mt-3">Saytga o'tish <i class="fas fa-external-link-alt ms-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="library-card">
+                        <div>
+                            <h5 class="text-success fw-bold mb-2"><i class="fas fa-atlas"></i> Project Gutenberg</h5>
+                            <p class="text-muted small">70,000 dan ortiq mutlaqo bepul elektron inglizcha badiiy va ilmiy kitoblar kutubxonasi.</p>
+                        </div>
+                        <a href="https://www.gutenberg.org/" target="_blank" class="btn btn-sm btn-outline-success mt-3">Saytga o'tish <i class="fas fa-external-link-alt ms-1"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <div class="library-card">
+                        <div>
+                            <h5 class="text-danger fw-bold mb-2"><i class="fas fa-graduation-cap"></i> Oxford Learner's</h5>
+                            <p class="text-muted small">So'zlarning aniq talaffuzi va akademik lug'at bilan ishlash uchun dunyodagi birinchi raqamli lug'at.</p>
+                        </div>
+                        <a href="https://www.oxfordlearnersdictionaries.com/" target="_blank" class="btn btn-sm btn-outline-danger mt-3">Saytga o'tish <i class="fas fa-external-link-alt ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PRO MINI GAMES ZONE -->
+    <section id="premium-content-area" style="display: block;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="d-inline-block p-3 rounded-circle mb-3" style="background: rgba(251,191,36,0.2); border: 2px solid var(--primary-gold);">
+                    <i class="fas fa-brain fa-3x text-warning"></i>
+                </div>
+                <h1 class="hero-title" style="font-size: 3.5rem;">PRO MINI O'YINLAR</h1>
+                <p class="lead text-warning fw-bold">Qo'shimcha aqlni charxlovchi klassik mini o'yinlar</p>
+            </div>
+
+            <div class="row gap-4 justify-content-center mb-5">
+                <!-- Task 1: Scramble -->
+                <div class="col-lg-5 col-md-10">
+                    <div class="content-card text-center h-100" style="border: 2px solid #3b82f6;">
+                        <div class="premium-badge" style="background: #3b82f6;">TASK 1</div>
+                        <h2 class="text-info fw-bold mb-2"><i class="fas fa-keyboard"></i> Word Scramble Pro</h2>
+                        <p class="text-muted small">So'zlarning harflari aralashtirilgan. To'g'ri so'zni toping!</p>
+                        <div class="game-board" id="scrambleGameBox" style="padding: 15px; display: block;">
+                            <div class="score-board p-2 mb-4">
+                                <span class="text-warning">Ball: <span id="ws-score">0</span></span>
+                                <span class="text-danger">Jon: <span id="ws-lives">3</span></span>
+                                <span class="text-info">Vaqt: <span id="ws-timer">19</span>s</span>
+                            </div>
+                            <div class="mb-4">
+                                <div class="text-muted mb-2">Ma'nosi: <b id="ws-hint" class="text-white fs-6">Found everywhere</b></div>
+                                <div class="scrambled-word" id="ws-word" style="font-size: 2rem; letter-spacing: 5px;">IUQUBISUTO</div>
+                            </div>
+                            <input type="text" id="ws-input" class="game-input w-100" placeholder="SO&#39;ZNI KIRITING" autocomplete="off" onkeyup="checkScrambleWord(event)">
+                            <div class="mt-3">
+                                <button class="btn btn-info shadow" onclick="checkScrambleWordBtn()">Tekshirish</button>
+                                <button class="btn btn-outline-secondary" style="margin-left:5px" onclick="skipScrambleWord()">O'tkazib yuborish</button>
+                            </div>
+                        </div>
+                        <div id="ws-gameOver" style="display: none; padding: 50px 0;">
+                            <h2 class="fw-bold text-danger">O'YIN TUGADI!</h2>
+                            <h3 class="my-4">Ball: <span id="ws-finalScore" class="text-warning display-4 fw-bold"></span></h3>
+                            <button class="btn btn-info px-4" onclick="initScrambleGame()">Yana O'ynash</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 2: Synonym -->
+                <div class="col-lg-5 col-md-10">
+                    <div class="content-card text-center h-100" style="border: 2px solid #10b981;">
+                        <div class="premium-badge" style="background: #10b981;">TASK 2</div>
+                        <h2 class="text-success fw-bold mb-2"><i class="fas fa-link"></i> Synonym Match Master</h2>
+                        <p class="text-muted small">Chap ustundagi so'zning sinonimini o'ng ustundan toping.</p>
+                        <div id="synonymGameBox" style="display: block;">
+                            <div class="d-flex justify-content-between mb-3 px-3">
+                                <span class="text-warning fw-bold">Daraja: <span id="syn-level">1</span>/5</span>
+                                <span class="text-success fw-bold">Xatolar: <span id="syn-mistakes">0</span></span>
+                            </div>
+                            <div class="progress-bar-custom mb-4"><div class="progress-fill bg-success" id="syn-progress"></div></div>
+                            <div class="row">
+                                <div class="col-6 border-end" style="border-color:#475569;">
+                                    <div id="syn-left-col" class="d-flex flex-column gap-2"><div class="syn-word" id="synL_0" onclick="clickSynLeft(0)">Abundant</div><div class="syn-word" id="synL_1" onclick="clickSynLeft(1)">Crucial</div><div class="syn-word" id="synL_2" onclick="clickSynLeft(2)">Determine</div><div class="syn-word" id="synL_3" onclick="clickSynLeft(3)">Enormous</div></div>
+                                </div>
+                                <div class="col-6">
+                                    <div id="syn-right-col" class="d-flex flex-column gap-2"><div class="syn-target" id="synR_3" onclick="clickSynRight(3)">Massive</div><div class="syn-target" id="synR_2" onclick="clickSynRight(2)">Decide</div><div class="syn-target" id="synR_1" onclick="clickSynRight(1)">Essential</div><div class="syn-target" id="synR_0" onclick="clickSynRight(0)">Plentiful</div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="syn-gameOver" style="display: none; padding: 50px 0;">
+                            <h2 class="fw-bold text-success">YAKUNLADINGIZ!</h2>
+                            <button class="btn btn-success mt-3" onclick="initSynonymGame()">Qaytadan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 3: Fast Typing -->
+                <div class="col-lg-10 col-md-10 mt-4">
+                    <div class="content-card text-center" style="border: 2px solid #ec4899;">
+                        <div class="premium-badge" style="background: #ec4899;">TASK 3</div>
+                        <h2 class="fw-bold mb-2" style="color: #ec4899;"><i class="fas fa-bolt"></i> Speed Typing Challenge</h2>
+                        <p class="text-muted">Ekranda chiqqan inglizcha so'zni xatosiz va iloji boricha tez yozing. Diqqatingizni jamlang!</p>
+                        <div class="game-board" id="typingGameBox" style="padding: 15px; border-color: #ec4899;">
+                            <h1 id="type-word" class="display-3 fw-bold text-white mb-4" style="letter-spacing: 3px;">JAVASCRIPT</h1>
+                            <input type="text" id="type-input" class="game-input w-100" placeholder="Shu yerga tez yozing..." autocomplete="off" oninput="checkTyping()">
+                            <div class="mt-4 d-flex justify-content-center gap-5">
+                                <span class="text-warning fs-5 fw-bold">Topilganlar: <span id="type-score">0</span></span>
+                                <span class="text-info fs-5 fw-bold">Vaqt: <span id="type-timer">20</span>s</span>
+                            </div>
+                            <button class="btn btn-gold mt-4 px-5 fw-bold" onclick="startTypingGame()">Boshlash</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C1-C2 Master Diagnostic Test -->
+            <div class="row mb-5 mt-5">
+                <div class="col-12">
+                    <div class="content-card" style="border: 3px solid var(--primary-gold); background: rgba(0,0,0,0.4);">
+                        <div class="text-center mb-5">
+                            <h2 class="hero-title" style="font-size: 2.5rem;">C1-C2 Master Diagnostic Test</h2>
+                            <p class="text-muted fs-5">Faqat kuchlilar uchun. Haqiqiy IELTS 8.0-9.0 savollari.</p>
+                        </div>
+                        
+                        <div id="advancedQuizBox" style="display: block;">
+                            <div class="d-flex justify-content-between text-warning mb-2 fw-bold">
+                                <span>Savol: <span id="adv-q-current">1</span>/5</span>
+                                <span><i class="fas fa-clock"></i> Vaqt cheklovsiz</span>
+                            </div>
+                            <div class="progress-bar-custom mb-5"><div class="progress-fill" id="advProgress" style="width: 0%;"></div></div>
+                            <div id="advQuizContent" class="mb-5"><h4 class="text-white fw-bold mb-4 line-height-lg">By the time the committee convenes, the manager ___ the comprehensive report.</h4><label class="quiz-option  text-white" onclick="selectAdvOpt(0)"> <span class="fs-5">will finish</span> </label><label class="quiz-option  text-white" onclick="selectAdvOpt(1)"> <span class="fs-5">would have finished</span> </label><label class="quiz-option  text-white" onclick="selectAdvOpt(2)"> <span class="fs-5">will have finished</span> </label><label class="quiz-option  text-white" onclick="selectAdvOpt(3)"> <span class="fs-5">has finished</span> </label></div>
+                            
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary px-4" id="advBtnPrev" onclick="advPrevQ()">Oldingi</button>
+                                <button class="btn btn-gold px-5 fw-bold" id="advBtnNext" onclick="advNextQ()">Keyingi Savol</button>
+                            </div>
+                        </div>
+
+                        <div id="advQuizResult" class="text-center" style="display: none; padding: 40px 0;">
+                            <i class="fas fa-award fa-5x text-warning mb-4"></i>
+                            <h1 class="fw-bold text-white mb-3">Imtihon Yakunlandi!</h1>
+                            <div class="display-3 fw-bold text-warning mb-4" id="advFinalScoreText"></div>
+                            
+                            <div class="card bg-dark border-warning mx-auto text-start p-4 mb-4" style="max-width: 600px;">
+                                <h4 class="text-warning border-bottom border-secondary pb-2">IELTS Band bashorati:</h4>
+                                <h2 class="text-white mt-3 fw-bold" id="advBandPredict"></h2>
+                                <p class="text-muted mt-2" id="advFeedbackText"></p>
+                            </div>
+                            <button class="btn btn-gold btn-lg shadow" onclick="startAdvQuiz()">Qaytadan Urinish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="text-center py-5" style="background: rgb(0, 0, 0); border-top: 3px solid var(--primary-gold); display: block;" id="mainFooter">
+        <div class="container">
+            <h3 class="fw-bold text-warning mb-3">IELTS MASTER</h3>
+            <p class="text-muted mx-auto mb-4" style="max-width: 600px;">Platforma mutlaqo aqlni charxlovchi texnologiyalar yordamida yaratilgan.</p>
+            <p class="small text-secondary mb-0">© 2026 Barcha huquqlar himoyalangan.</p>
+            <center>
+
+<!-- From Uiverse.io by vinodjangid07 --> 
+<button class="Btn">
+ <span class="svgContainer">
+   <svg fill="white" class="svgIcon" viewBox="0 0 448 512" height="1.5em" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
+ </span>
+ <span class="BG"></span>
+</button>
+            
+
+<!-- From Uiverse.io by vinodjangid07 --> 
+<button class="Btn">
+  <span class="svgContainer">
+    <svg viewBox="0 0 496 512" height="1.6em" xmlns="https://t.me/+crGII5mB0UEzODli" fill="white">
+      <path d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z" fill="white"></path>
+    </svg>
+  </span>
+  <span class="BG"></span>
+</button>
+
+            </center>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script src="./IELTS Master Pro _ Premium Language Suite (A1-C2) 2_files/bootstrap.bundle.min.js.download"></script>
+    <script>
+        function showToast(msg, type='success') {
+            const box = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let icon = type==='success'?'<i class="fas fa-check text-success"></i>':
+                       type==='error'?'<i class="fas fa-times text-danger"></i>':
+                       '<i class="fas fa-info text-info"></i>';
+            toast.className = 'custom-toast';
+            toast.innerHTML = `<div>${icon} &nbsp; ${msg}</div>`;
+            box.appendChild(toast);
+            setTimeout(() => { if(toast.parentElement) toast.remove(); }, 3500);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            body.hasAttribute('data-theme') ? body.removeAttribute('data-theme') : body.setAttribute('data-theme', 'light');
+        }
+
+        function clearSession() {
+            if(confirm("Tizimdan chiqmoqchimisiz?")) {
+                localStorage.removeItem('currentUser');
+                location.reload();
+            }
+        }
+
+        // INTERAKTIV NOTEBOOK DONE HELPER
+        function markNotebookDone(lessonId, btn) {
+            btn.innerHTML = `<i class="fas fa-check-circle"></i> Muvaffaqiyatli Saqlandi va Yozildi! 📑`;
+            btn.className = "btn-notebook-done bg-success text-white shadow";
+            btn.disabled = true;
+            showToast(`Dars ${lessonId} konspekt qilindi! Barakalla!`, "success");
+        }
+
+        // JUNIOR SCHOOL MINI-TESTS CHECKER
+        function checkEasyQuiz(isCorrect, btn) {
+            const container = btn.parentElement;
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.className = "btn btn-outline-secondary text-start mt-1";
+            });
+            if(isCorrect) {
+                btn.className = "btn btn-success text-start text-dark fw-bold mt-1 shadow-lg";
+                showToast("To'g'ri javob! Yuqori natija!", "success");
+            } else {
+                btn.className = "btn btn-danger text-start text-white mt-1";
+                showToast("Noto'g'ri javob, dars qoidasini qayta o'qing!", "error");
+            }
+        }
+
+        // 20 PROFESSIONAL IN-SUITE TASKS DATABASE
+        const suiteTasks = [
+            {
+                id: 1,
+                level: "A1",
+                title: "Vocab Flashcard Matcher",
+                desc: "Dasturlash dunyosiga tegishli eng asosiy so'zlarning inglizcha tarjimasini toping va moslang.",
+                type: "match",
+                data: {
+                    pairs: [
+                        { left: "Kompilyator", right: "Compiler" },
+                        { left: "Dasturchi", right: "Programmer" },
+                        { left: "Xatolik", right: "Bug" },
+                        { left: "Manba Kodi", right: "Source Code" }
+                    ]
+                }
+            },
+            {
+                id: 2,
+                level: "A1",
+                title: "Basic Pronoun Filler",
+                desc: "Gaplarni mazmun jihatdan to'g'ri olmoshlar (Pronouns) bilan to'ldiring.",
+                type: "quiz",
+                data: {
+                    question: "We built a great React application yesterday. ___ runs incredibly fast!",
+                    options: ["She", "It", "They", "We"],
+                    answer: 1
+                }
+            },
+            {
+                id: 3,
+                level: "A1",
+                title: "Daily Routine Constructor",
+                desc: "Tartibsiz berilgan so'zlarni dasturchining kunlik tartibi bo'yicha to'g'ri ketma-ketlikda yig'ing.",
+                type: "order",
+                data: {
+                    words: ["I", "write", "clean", "code", "every", "morning"],
+                    correct: "I write clean code every morning"
+                }
+            },
+            {
+                id: 4,
+                level: "A2",
+                title: "E-Commerce Shopping Simulator",
+                desc: "Mijoz va sotuvchi muloqotini to'g'ri ibora bilan yakunlang.",
+                type: "quiz",
+                data: {
+                    question: "Customer: 'Excuse me, how much is this mechanical keyboard?' <br> Shopkeeper: '___'",
+                    options: ["Yes, I like keyboards.", "It costs forty dollars.", "It's quite small.", "I'm a programmer."],
+                    answer: 1
+                }
+            },
+            {
+                id: 5,
+                level: "A2",
+                title: "Irregular Verbs Speed Run",
+                desc: "O'tgan zamondagi noto'g'ri fe'llar shaklini moslang.",
+                type: "match",
+                data: {
+                    pairs: [
+                        { left: "Write", right: "Wrote" },
+                        { left: "Build", right: "Built" },
+                        { left: "Run", right: "Ran" },
+                        { left: "Think", right: "Thought" }
+                    ]
+                }
+            },
+            {
+                id: 6,
+                level: "A2",
+                title: "Prepositions of Code Location",
+                desc: "Kod fayli va loyiha joylashuviga mos ravishda to'g'ri ko'makchini toping.",
+                type: "quiz",
+                data: {
+                    question: "My Python scripts are stored ___ GitHub, specifically ___ a public repository.",
+                    options: ["on / in", "at / on", "in / inside", "by / with"],
+                    answer: 0
+                }
+            },
+            {
+                id: 7,
+                level: "B1",
+                title: "Phrasal Verb Decrypter",
+                desc: "Muammolarni hal qilishda ishlatiladigan phrasal verblar.",
+                type: "quiz",
+                data: {
+                    question: "We need to ___ the cause of this bug before pushing the updates.",
+                    options: ["look after", "figure out", "get along", "turn down"],
+                    answer: 1
+                }
+            },
+            {
+                id: 8,
+                level: "B1",
+                title: "Idiom of the Day Guessing",
+                desc: "Ushbu mashhur iboraning asl ma'nosini toping.",
+                type: "quiz",
+                data: {
+                    question: "What does 'To bite the bullet' mean?",
+                    options: ["To eat something hard", "To face a difficult situation with courage", "To fail a code deployment", "To speak very loudly"],
+                    answer: 1
+                }
+            },
+            {
+                id: 9,
+                level: "B1",
+                title: "Passive Voice Transformer",
+                desc: "Gapni to'g'ri majhul nisbat (Passive Voice) shakliga o'tkazing.",
+                type: "quiz",
+                data: {
+                    question: "Active: 'Javohir built the NEXERO Telegram bot.' <br> Passive: '___'",
+                    options: [
+                        "The NEXERO Telegram bot is built by Javohir.",
+                        "The NEXERO Telegram bot was built by Javohir.",
+                        "The NEXERO Telegram bot has built by Javohir.",
+                        "The NEXERO Telegram bot was build by Javohir."
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: 10,
+                level: "B2",
+                title: "Prefix/Suffix Word Builder",
+                desc: "So'zning o'zagini o'zgartirib yangi so'z yasang.",
+                type: "quiz",
+                data: {
+                    question: "What is the noun form of the adjective 'EFFICIENT'?",
+                    options: ["Efficiently", "Efficiency", "Inefficient", "Efficience"],
+                    answer: 1
+                }
+            },
+            {
+                id: 11,
+                level: "B2",
+                title: "Collocation Master Sorter",
+                desc: "Dasturlash va boshqaruv olamida ishlatiladigan collocation'larni moslang.",
+                type: "match",
+                data: {
+                    pairs: [
+                        { left: "Make", right: "a decision" },
+                        { left: "Do", right: "research" },
+                        { left: "Take", right: "responsibility" },
+                        { left: "Solve", right: "a complex problem" }
+                    ]
+                }
+            },
+            {
+                id: 12,
+                level: "B2",
+                title: "Error Correction Detective",
+                desc: "Berilgan gapdagi grammatik xatoni aniqlang.",
+                type: "quiz",
+                data: {
+                    question: "Identify the mistake: 'Although he worked hard, but he could not debug the program.'",
+                    options: ["worked hard", "but", "could not", "debug the program"],
+                    answer: 1
+                }
+            },
+            {
+                id: 13,
+                level: "C1",
+                title: "Advanced Cleft Sentence Reformer",
+                desc: "Gapdagi urg'uni oshirish uchun cleft sentence tuzilishini aniqlang.",
+                type: "quiz",
+                data: {
+                    question: "Rewrite with emphasis on Python: 'I love Python, not just JavaScript.'",
+                    options: [
+                        "It is Python that I love, not just JavaScript.",
+                        "Python is loved by me, not JavaScript.",
+                        "What I love is Python, not just JavaScript.",
+                        "Both A and C are correct."
+                    ],
+                    answer: 3
+                }
+            },
+            {
+                id: 14,
+                level: "C1",
+                title: "Inversion Dramatic Constructor",
+                desc: "Inversiya orqali gapni yanada rasmiyroq va ta'sirchanroq qiling.",
+                type: "quiz",
+                data: {
+                    question: "Choose the correct inverted sentence:",
+                    options: [
+                        "Rarely we have seen such an elegant system architecture.",
+                        "Rarely have we seen such an elegant system architecture.",
+                        "Rarely we saw such an elegant system architecture.",
+                        "Rarely did we seen such an elegant system architecture."
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: 15,
+                level: "C1",
+                title: "Nuance and Synonym Discriminator",
+                desc: "Gapning nozik ma'nosiga eng mos keladigan so'zni tanlang.",
+                type: "quiz",
+                data: {
+                    question: "The software's interface was so ___ designed that users needed no instructions.",
+                    options: ["conspicuously", "intuitively", "superficially", "arbitrarily"],
+                    answer: 1
+                }
+            },
+            {
+                id: 16,
+                level: "C2",
+                title: "Subjunctive Mood Solver",
+                desc: "C2 darajasidagi eng oliy darajali rasm-rusumli gaplar tuzilishi.",
+                type: "quiz",
+                data: {
+                    question: "It is vital that the developer ___ the code base immediately.",
+                    options: ["updates", "update", "will update", "updated"],
+                    answer: 1
+                }
+            },
+            {
+                id: 17,
+                level: "C2",
+                title: "Master Idiom & Metaphor Translator",
+                desc: "Murakkab metaforik iboraning eng chuqur falsafiy ma'nosini toping.",
+                type: "quiz",
+                data: {
+                    question: "What is the meaning of 'To rest on one's laurels'?",
+                    options: [
+                        "To sleep on a comfortable bed",
+                        "To be satisfied with past success and stop making effort",
+                        "To depend heavily on one's family lineage",
+                        "To build an application without testing it"
+                    ],
+                    answer: 1
+                }
+            },
+            {
+                id: 18,
+                level: "C2",
+                title: "Complex Rhetorical Pattern Builder",
+                desc: "Akademik yoki ilmiy ma'nolarni birlashtirishda ishlatiladigan so'zni toping.",
+                type: "quiz",
+                data: {
+                    question: "The team implemented the React Hooks architecture; ___, the execution speed enhanced exponentially.",
+                    options: ["notwithstanding", "consequently", "whereas", "on the contrary"],
+                    answer: 1
+                }
+            },
+            {
+                id: 19,
+                level: "C2",
+                title: "Advanced Word Ladder",
+                desc: "Dasturchilar kabi mantiqiy fikrlang: 'CODE' so'zidan bitta harfni o'zgartirib qanday so'z yasash mumkin?",
+                type: "quiz",
+                data: {
+                    question: "Which of the following is a direct single-letter mutation of 'CODE'?",
+                    options: ["CORE", "COPE", "CONE", "All of the above"],
+                    answer: 3
+                }
+            },
+            {
+                id: 20,
+                level: "C2",
+                title: "IELTS Speaking Simulator & Timer",
+                desc: "Haqiqiy IELTS speaking simulyatori orqali nutqingizni va fikrlash doirangizni sinab ko'ring.",
+                type: "speaking",
+                data: {
+                    prompt: "Describe an innovative website or app that has changed your daily life. Explain how it helps you and why you find it useful.",
+                    tips: "Maslahat: Kirish qismida React yoki Python loyihangiz, masalan tez yozish sayti yoki foydali Telegram botlar haqida gapirib o'tishingiz mumkin!"
+                }
+            }
+        ];
+
+        let activeSuiteTaskIndex = 0;
+        let selectedMatchLeft = null;
+        let matchMatches = {};
+
+        function renderSuiteTabs() {
+            const list = document.getElementById('suiteTabsList');
+            let html = "";
+            suiteTasks.forEach((task, index) => {
+                const isActive = index === activeSuiteTaskIndex ? 'active' : '';
+                html += `
+                    <button class="suite-tab-btn ${isActive}" onclick="selectSuiteTask(${index})">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <span>${index + 1}. ${task.title}</span>
+                        <span class="level-tag tag-${task.level.toLowerCase()}">${task.level}</span>
+                    </button>
+                `;
+            });
+            list.innerHTML = html;
+        }
+
+        function selectSuiteTask(index) {
+            activeSuiteTaskIndex = index;
+            renderSuiteTabs();
+            loadSuiteTask();
+        }
+
+        function loadSuiteTask() {
+            const task = suiteTasks[activeSuiteTaskIndex];
+            document.getElementById('taskPremiumBadge').innerText = `${task.level} LEVEL`;
+            document.getElementById('taskPremiumBadge').className = `premium-badge tag-${task.level.toLowerCase()}`;
+            document.getElementById('taskTitle').innerText = `${activeSuiteTaskIndex + 1}. ${task.title}`;
+            document.getElementById('taskDesc').innerHTML = task.desc;
+
+            const area = document.getElementById('taskInteractiveArea');
+            area.innerHTML = ""; 
+            selectedMatchLeft = null;
+            matchMatches = {};
+
+            if (task.type === "quiz") {
+                let quizHtml = `<div class="mb-3 text-start"><h5 class="mb-4 text-white">${task.data.question}</h5>`;
+                task.data.options.forEach((opt, oIndex) => {
+                    quizHtml += `
+                        <label class="quiz-option" id="suiteOpt_${oIndex}" onclick="selectSuiteQuizOpt(${oIndex})">
+                            <input type="radio" name="suiteQuiz" value="${oIndex}" style="display:none;">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+                quizHtml += `</div>`;
+                area.innerHTML = quizHtml;
+            } 
+            else if (task.type === "match") {
+                let lefts = [...task.data.pairs].sort(() => 0.5 - Math.random());
+                let rights = [...task.data.pairs].sort(() => 0.5 - Math.random());
+
+                let matchHtml = `
+                    <p class="text-info mb-3"><i class="fas fa-info-circle"></i> Chap tomondagi so'zni tanlang va o'ng tomondagi mos tarjimasini tanlab bosing!</p>
+                    <div class="row g-3">
+                        <div class="col-6 border-end border-secondary">
+                            <div class="d-flex flex-column gap-2">
+                                ${lefts.map((pair, i) => `<div class="syn-word" id="matchL_${pair.left.replace(/\s+/g, '')}" onclick="clickMatchLeft('${pair.left}')">${pair.left}</div>`).join('')}
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-column gap-2">
+                                ${rights.map((pair, i) => `<div class="syn-target" id="matchR_${pair.right.replace(/\s+/g, '')}" onclick="clickMatchRight('${pair.right}')">${pair.right}</div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                area.innerHTML = matchHtml;
+            } 
+            else if (task.type === "order") {
+                let shuffled = [...task.data.words].sort(() => 0.5 - Math.random());
+                let orderHtml = `
+                    <p class="text-info mb-3"><i class="fas fa-info-circle"></i> So'zlarni ustiga bosish orqali to'g'ri tartibda yig'ing:</p>
+                    <div class="drop-zone mb-3" id="orderDropZone"></div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center" id="orderWordsSource">
+                        ${shuffled.map((word, i) => `<div class="drag-word btn btn-warning" id="orderW_${i}" onclick="moveOrderWord('${word}', 'orderW_${i}')">${word}</div>`).join('')}
+                    </div>
+                `;
+                area.innerHTML = orderHtml;
+            } 
+            else if (task.type === "speaking") {
+                let speakingHtml = `
+                    <div class="text-center">
+                        <div class="card bg-dark border-secondary p-4 mb-4">
+                            <h4 class="text-warning mb-3 fw-bold"><i class="fas fa-microphone"></i> IELTS Speaking Cue Card</h4>
+                            <p class="lead text-white font-italic">"${task.data.prompt}"</p>
+                            <span class="text-muted text-start mt-2 d-block bg-black p-2 rounded small" style="border-left: 3px solid var(--primary-gold)">${task.data.tips}</span>
+                        </div>
+                        <div class="speaking-timer mb-3" id="spTimer">02:00</div>
+                        <button class="btn btn-danger btn-lg px-5 py-3 rounded-pill fw-bold" id="btnStartSpeaking" onclick="toggleSpeakingTimer()">
+                            <i class="fas fa-microphone-alt"></i> Simulyatsiyani Boshlash
+                        </button>
+                    </div>
+                `;
+                area.innerHTML = speakingHtml;
+            }
+        }
+
+        function clickMatchLeft(val) {
+            selectedMatchLeft = val;
+            document.querySelectorAll('.syn-word').forEach(el => el.classList.remove('syn-selected'));
+            const safeId = val.replace(/\s+/g, '');
+            document.getElementById(`matchL_${safeId}`).classList.add('syn-selected');
+        }
+
+        function clickMatchRight(val) {
+            if (!selectedMatchLeft) {
+                showToast("Avval chap tomondan so'z tanlang!", "error");
+                return;
+            }
+            const task = suiteTasks[activeSuiteTaskIndex];
+            const correctPair = task.data.pairs.find(p => p.left === selectedMatchLeft && p.right === val);
+
+            if (correctPair) {
+                matchMatches[selectedMatchLeft] = val;
+                const safeL = selectedMatchLeft.replace(/\s+/g, '');
+                const safeR = val.replace(/\s+/g, '');
+                document.getElementById(`matchL_${safeL}`).classList.add('syn-matched');
+                document.getElementById(`matchR_${safeR}`).classList.add('syn-matched');
+                selectedMatchLeft = null;
+                showToast("To'g'ri juftlik!", "success");
+            } else {
+                showToast("Noto'g'ri juftlik, qaytadan urining!", "error");
+            }
+        }
+
+        let currentQuizSelection = null;
+        function selectSuiteQuizOpt(oIndex) {
+            currentQuizSelection = oIndex;
+            document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected', 'border-warning'));
+            document.getElementById(`suiteOpt_${oIndex}`).classList.add('selected', 'border-warning');
+        }
+
+        let collectedOrderWords = [];
+        function moveOrderWord(word, elId) {
+            const el = document.getElementById(elId);
+            if (el.style.display === "none") return;
+            
+            collectedOrderWords.push(word);
+            el.style.display = "none";
+
+            const drop = document.getElementById('orderDropZone');
+            const newWordEl = document.createElement('div');
+            newWordEl.className = "drag-word bg-info text-black";
+            newWordEl.innerText = word;
+            newWordEl.onclick = function() {
+                collectedOrderWords = collectedOrderWords.filter(w => w !== word);
+                newWordEl.remove();
+                el.style.display = "block";
+            };
+            drop.appendChild(newWordEl);
+        }
+
+        let speakingTimerObj = null;
+        let speakingSeconds = 120;
+        function toggleSpeakingTimer() {
+            const btn = document.getElementById('btnStartSpeaking');
+            if (speakingTimerObj) {
+                clearInterval(speakingTimerObj);
+                speakingTimerObj = null;
+                btn.innerHTML = `<i class="fas fa-microphone-alt"></i> Simulyatsiyani Boshlash`;
+                btn.className = "btn btn-danger btn-lg px-5 py-3 rounded-pill fw-bold";
+                showToast("Simulyatsiya to'xtatildi.", "info");
+            } else {
+                speakingSeconds = 120;
+                btn.innerHTML = `<i class="fas fa-stop"></i> To'xtatish`;
+                btn.className = "btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold text-dark";
+                showToast("Tayyorgarlik uchun vaqt boshlandi, so'zlashishni boshlang!", "success");
+                speakingTimerObj = setInterval(() => {
+                    speakingSeconds--;
+                    let m = Math.floor(speakingSeconds / 60).toString().padStart(2, '0');
+                    let s = (speakingSeconds % 60).toString().padStart(2, '0');
+                    document.getElementById('spTimer').innerText = `${m}:${s}`;
+                    if (speakingSeconds <= 0) {
+                        clearInterval(speakingTimerObj);
+                        speakingTimerObj = null;
+                        showToast("Vaqt tugadi! Ajoyib nutq!", "success");
+                        btn.innerHTML = `<i class="fas fa-microphone-alt"></i> Simulyatsiyani Boshlash`;
+                    }
+                }, 1000);
+            }
+        }
+
+        function checkCurrentSuiteTask() {
+            const task = suiteTasks[activeSuiteTaskIndex];
+            
+            if (task.type === "quiz") {
+                if (currentQuizSelection === null) {
+                    showToast("Iltimos, variantlardan birini tanlang!", "error");
+                    return;
+                }
+                if (currentQuizSelection === task.data.answer) {
+                    showToast("Tabriklaymiz! Javobingiz mutlaqo to'g'ri! keyingi bosqichga o'tishingiz mumkin.", "success");
+                } else {
+                    showToast("Noto'g'ri javob, diqqat bilan qayta o'ylab ko'ring!", "error");
+                }
+            } 
+            else if (task.type === "match") {
+                const totalPairs = task.data.pairs.length;
+                const matchedCount = Object.keys(matchMatches).length;
+                if (matchedCount === totalPairs) {
+                    showToast("Barcha juftliklar muvaffaqiyatli moslandi! Yuqori natija!", "success");
+                } else {
+                    showToast(`Siz hali hammasini topmadingiz. Hozirgi natija: ${matchedCount}/${totalPairs}`, "error");
+                }
+            } 
+            else if (task.type === "order") {
+                const builtSentence = collectedOrderWords.join(' ');
+                if (builtSentence === task.data.correct) {
+                    showToast("Gap mukammal va to'g'ri tuzildi! Barakalla!", "success");
+                } else {
+                    showToast("Gap tuzilishida xatolik bor, so'zlar tartibini tekshiring!", "error");
+                }
+            }
+            else if (task.type === "speaking") {
+                showToast("IELTS Speaking javobingiz qabul qilindi. O'zingizni erkin va ishonchli his qiling!", "success");
+            }
+        }
+
+        function resetCurrentSuiteTask() {
+            currentQuizSelection = null;
+            collectedOrderWords = [];
+            matchMatches = {};
+            if (speakingTimerObj) {
+                clearInterval(speakingTimerObj);
+                speakingTimerObj = null;
+            }
+            loadSuiteTask();
+            showToast("Topshiriq dastlabki holatga qaytarildi.", "info");
+        }
+
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('userName').value.trim();
+            if(name.length < 2) return showToast("Ism xato!", "error");
+            
+            document.getElementById('displayUserName').innerText = name;
+            localStorage.setItem('currentUser', JSON.stringify({ name: name }));
+            
+            document.getElementById('auth-layer').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('premium-content-area').style.display = 'block';
+            document.getElementById('mainFooter').style.display = 'block';
+            
+            renderSuiteTabs();
+            loadSuiteTask();
+            
+            initBasicQuiz();
+            initScrambleGame();
+            initSynonymGame();
+            startAdvQuiz();
+            showToast("Barcha bo'limlar muvaffaqiyatli yuklandi!", "success");
+        });
+
+        const basicQuizData = [
+            { q: "I ___ to music right now.", opt: ["listen", "am listening", "listened"], ans: 1 },
+            { q: "She ___ seen that movie already.", opt: ["has", "have", "is"], ans: 0 },
+            { q: "If I ___ you, I would study harder.", opt: ["am", "was", "were"], ans: 2 },
+            { q: "The book ___ by Shakespeare.", opt: ["was written", "wrote", "has written"], ans: 0 },
+            { q: "By next year, I ___ graduated.", opt: ["will have", "will be", "have"], ans: 0 }
+        ];
+        function initBasicQuiz() {
+            let html = "";
+            basicQuizData.forEach((item, i) => {
+                html += `<div class="mb-4 text-start"><h5 class="fw-bold mb-3">${i+1}. ${item.q}</h5>`;
+                item.opt.forEach((o, j) => {
+                    html += `<label class="quiz-option" onclick="selectBasicOpt(${i}, ${j}, this)">
+                                <input type="radio" name="bq${i}" value="${j}" style="display:none;"> ${o}
+                             </label>`;
+                });
+                html += `</div>`;
+            });
+            document.getElementById('basicQuizContent').innerHTML = html;
+        }
+        function selectBasicOpt(qIndex, oIndex, el) {
+            const siblings = el.parentElement.querySelectorAll('.quiz-option');
+            siblings.forEach(s => s.classList.remove('selected', 'border-warning'));
+            el.classList.add('selected', 'border-warning');
+            el.querySelector('input').checked = true;
+            let answered = document.querySelectorAll('#basicQuizContent input:checked').length;
+            document.getElementById('basicProgress').style.width = (answered / basicQuizData.length * 100) + "%";
+        }
+        function submitBasicQuiz() {
+            let score = 0;
+            const checked = document.querySelectorAll('#basicQuizContent input:checked');
+            if(checked.length < basicQuizData.length) return showToast("Barcha savollarga javob bering!", "error");
+            checked.forEach((input, i) => { if(parseInt(input.value) === basicQuizData[i].ans) score++; });
+            document.getElementById('basicQuizBox').style.display = 'none';
+            document.getElementById('basicQuizResult').style.display = 'block';
+            document.getElementById('basicScoreText').innerText = `${score} / ${basicQuizData.length}`;
+            document.getElementById('basicLevelText').innerText = score === 5 ? "B2 Daraja" : score >= 3 ? "B1 Daraja" : "A1-A2 Daraja";
+        }
+        function resetBasicQuiz() {
+            document.getElementById('basicQuizResult').style.display = 'none';
+            document.getElementById('basicQuizBox').style.display = 'block';
+            document.getElementById('basicProgress').style.width = "0%";
+            initBasicQuiz();
+        }
+
+        const scrambleWordsDB = [{w:"ACCOMMODATE",h:"To provide lodging"},{w:"EXACERBATE",h:"To make worse"},{w:"UBIQUITOUS",h:"Found everywhere"},{w:"METICULOUS",h:"Attention to detail"}];
+        let ws_score = 0; let ws_lives = 3; let ws_time = 30; let ws_timerObj = null; let ws_currentWord = ""; let ws_currentIndex = -1;
+        function shuffleWord(word) {
+            let a = word.split(""), n = a.length;
+            for(let i = n - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1)); let tmp = a[i]; a[i] = a[j]; a[j] = tmp; }
+            return a.join("");
+        }
+        function initScrambleGame() {
+            ws_score = 0; ws_lives = 3; document.getElementById('ws-gameOver').style.display = 'none'; document.getElementById('scrambleGameBox').style.display = 'block'; updateWsUI(); loadNextScramble();
+        }
+        function updateWsUI() { document.getElementById('ws-score').innerText = ws_score; document.getElementById('ws-lives').innerText = ws_lives; }
+        function loadNextScramble() {
+            clearInterval(ws_timerObj); document.getElementById('ws-input').value = '';
+            ws_currentIndex = Math.floor(Math.random() * scrambleWordsDB.length); ws_currentWord = scrambleWordsDB[ws_currentIndex].w;
+            let shuf = shuffleWord(ws_currentWord);
+            document.getElementById('ws-word').innerText = shuf; document.getElementById('ws-hint').innerText = scrambleWordsDB[ws_currentIndex].h;
+            ws_time = 30; document.getElementById('ws-timer').innerText = ws_time;
+            ws_timerObj = setInterval(() => { ws_time--; document.getElementById('ws-timer').innerText = ws_time; if(ws_time <= 0) handleWsWrong(); }, 1000);
+        }
+        function handleWsWrong() {
+            clearInterval(ws_timerObj); ws_lives--; updateWsUI();
+            if(ws_lives <= 0) { document.getElementById('scrambleGameBox').style.display = 'none'; document.getElementById('ws-gameOver').style.display = 'block'; document.getElementById('ws-finalScore').innerText = ws_score; } 
+            else { showToast("Xato!", "error"); setTimeout(loadNextScramble, 1000); }
+        }
+        function checkScrambleWord(e) { if(e.key === "Enter") checkScrambleWordBtn(); }
+        function checkScrambleWordBtn() {
+            if(document.getElementById('ws-input').value.trim().toUpperCase() === ws_currentWord) {
+                clearInterval(ws_timerObj); ws_score += 10; updateWsUI(); showToast("+10 Ball!", "success"); setTimeout(loadNextScramble, 800);
+            } else handleWsWrong();
+        }
+        function skipScrambleWord() { handleWsWrong(); }
+
+        const synLevels = [[{w:"Abundant",s:"Plentiful"},{w:"Crucial",s:"Essential"},{w:"Determine",s:"Decide"},{w:"Enormous",s:"Massive"}]];
+        let syn_lvl = 0; let syn_mistakes = 0; let syn_selectedLeft = null; let syn_matchedCount = 0;
+        function initSynonymGame() {
+            syn_lvl = 0; syn_mistakes = 0; document.getElementById('syn-gameOver').style.display = 'none'; document.getElementById('synonymGameBox').style.display = 'block'; loadSynonymLevel();
+        }
+        function loadSynonymLevel() {
+            syn_matchedCount = 0; syn_selectedLeft = null;
+            document.getElementById('syn-level').innerText = (syn_lvl + 1); document.getElementById('syn-mistakes').innerText = syn_mistakes; 
+            let data = synLevels[syn_lvl];
+            let leftArr = data.map((x, i) => ({ id: i, txt: x.w })).sort(() => 0.5 - Math.random());
+            let rightArr = data.map((x, i) => ({ id: i, txt: x.s })).sort(() => 0.5 - Math.random());
+            let htmlLeft = "", htmlRight = "";
+            leftArr.forEach(item => { htmlLeft += `<div class="syn-word" id="synL_${item.id}" onclick="clickSynLeft(${item.id})">${item.txt}</div>`; });
+            rightArr.forEach(item => { htmlRight += `<div class="syn-target" id="synR_${item.id}" onclick="clickSynRight(${item.id})">${item.txt}</div>`; });
+            document.getElementById('syn-left-col').innerHTML = htmlLeft; document.getElementById('syn-right-col').innerHTML = htmlRight;
+        }
+        function clickSynLeft(id) {
+            let el = document.getElementById(`synL_${id}`); if(el.classList.contains('syn-matched')) return;
+            document.querySelectorAll('.syn-word').forEach(e => e.classList.remove('syn-selected')); el.classList.add('syn-selected'); syn_selectedLeft = id;
+        }
+        function clickSynRight(id) {
+            let elRight = document.getElementById(`synR_${id}`); if(elRight.classList.contains('syn-matched') || syn_selectedLeft === null) return;
+            let elLeft = document.getElementById(`synL_${syn_selectedLeft}`);
+            if(syn_selectedLeft === id) {
+                elLeft.classList.remove('syn-selected'); elLeft.classList.add('syn-matched'); elRight.classList.add('syn-matched');
+                syn_selectedLeft = null; syn_matchedCount++;
+                if(syn_matchedCount === synLevels[syn_lvl].length) {
+                    setTimeout(() => { document.getElementById('synonymGameBox').style.display = 'none'; document.getElementById('syn-gameOver').style.display = 'block'; }, 800);
+                }
+            } else { syn_mistakes++; document.getElementById('syn-mistakes').innerText = syn_mistakes; }
+        }
+
+        const typingWords = ["JAVASCRIPT", "PROGRAMMER", "DEVELOPMENT", "APPLICATION", "DICTIONARY", "VOCABULARY", "IMPROVEMENT", "EXCELLENT"];
+        let typeScore = 0, typeTime = 20, typeTimerObj = null, currentTypeWord = "";
+
+        function startTypingGame() {
+            typeScore = 0; typeTime = 20;
+            document.getElementById('type-score').innerText = typeScore;
+            document.getElementById('type-input').value = '';
+            document.getElementById('type-input').focus();
+            clearInterval(typeTimerObj);
+            nextTypeWord();
+            typeTimerObj = setInterval(() => {
+                typeTime--; 
+                document.getElementById('type-timer').innerText = typeTime;
+                if(typeTime <= 0) {
+                    clearInterval(typeTimerObj);
+                    document.getElementById('type-input').value = '';
+                    showToast("Vaqt tugadi! Jami so'zlar: " + typeScore, "info");
+                }
+            }, 1000);
+        }
+
+        function nextTypeWord() {
+            currentTypeWord = typingWords[Math.floor(Math.random() * typingWords.length)];
+            document.getElementById('type-word').innerText = currentTypeWord;
+            document.getElementById('type-input').value = '';
+        }
+
+        function checkTyping() {
+            if(typeTime <= 0) return;
+            let val = document.getElementById('type-input').value.toUpperCase();
+            if(val === currentTypeWord) {
+                typeScore++;
+                document.getElementById('type-score').innerText = typeScore;
+                nextTypeWord();
+            }
+        }
+
+        const advQuizDB = [
+            { q: "By the time the committee convenes, the manager ___ the comprehensive report.", opt: ["will finish", "would have finished", "will have finished", "has finished"], ans: 2 },
+            { q: "Scarcely ___ the auditorium when the maestro began his performance.", opt: ["did I enter", "I had entered", "had I entered", "have I entered"], ans: 2 },
+            { q: "The scientist hypothesized that the phenomenon was ___, rather than a permanent state.", opt: ["perpetual", "ephemeral", "ubiquitous", "immutable"], ans: 1 },
+            { q: "Had the government implemented the fiscal policies earlier, the economic crisis ___.", opt: ["might be averted", "would have been averted", "was averted", "would avert"], ans: 1 },
+            { q: "Choose the closest synonym for 'MITIGATE':", opt: ["Aggravate", "Alleviate", "Instigate", "Vitiate"], ans: 1 }
+        ];
+        let advCurrentIndex = 0; let advAnswers = new Array(5).fill(null);
+        function startAdvQuiz() { advCurrentIndex = 0; advAnswers.fill(null); document.getElementById('advQuizResult').style.display = 'none'; document.getElementById('advancedQuizBox').style.display = 'block'; renderAdvQuestion(); }
+        function renderAdvQuestion() {
+            let data = advQuizDB[advCurrentIndex]; document.getElementById('adv-q-current').innerText = advCurrentIndex + 1;
+            let answered = advAnswers.filter(x => x !== null).length; document.getElementById('advProgress').style.width = (answered / 5 * 100) + "%";
+            let html = `<h4 class="text-white fw-bold mb-4 line-height-lg">${data.q}</h4>`;
+            data.opt.forEach((o, i) => {
+                let isSel = advAnswers[advCurrentIndex] === i ? "selected border-warning bg-dark" : "";
+                html += `<label class="quiz-option ${isSel} text-white" onclick="selectAdvOpt(${i})"> <span class="fs-5">${o}</span> </label>`;
+            });
+            document.getElementById('advQuizContent').innerHTML = html;
+        }
+        function selectAdvOpt(oIndex) { advAnswers[advCurrentIndex] = oIndex; renderAdvQuestion(); }
+        function advNextQ() {
+            if(advAnswers[advCurrentIndex] === null) return showToast("Javobni tanlang!", "error");
+            if(advCurrentIndex < 4) { advCurrentIndex++; renderAdvQuestion(); } else finishAdvQuiz();
+        }
+        function advPrevQ() { if(advCurrentIndex > 0) { advCurrentIndex--; renderAdvQuestion(); } }
+        function finishAdvQuiz() {
+            let score = 0; advAnswers.forEach((ans, i) => { if(ans === advQuizDB[i].ans) score++; });
+            document.getElementById('advancedQuizBox').style.display = 'none'; document.getElementById('advQuizResult').style.display = 'block';
+            document.getElementById('advFinalScoreText').innerText = `${score} / 5`;
+            document.getElementById('advBandPredict').innerText = score === 5 ? "Band 8.5-9.0" : "Band 7.0-8.0";
+        }
+
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('currentUser');
+            if(savedUser) {
+                const user = JSON.parse(savedUser);
+                document.getElementById('displayUserName').innerText = user.name;
+                document.getElementById('auth-layer').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('premium-content-area').style.display = 'block';
+                document.getElementById('mainFooter').style.display = 'block';
+                
+                renderSuiteTabs();
+                loadSuiteTask();
+                
+                initBasicQuiz(); initScrambleGame(); initSynonymGame(); startAdvQuiz();
+            }
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
